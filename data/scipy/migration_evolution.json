@@ -2585,7 +2585,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "scipy.misc.comb(N, k, exact=False, repetition=False)"
+              "scipy.misc.comb(*args, **kwds)"
             ]
           },
           {
@@ -3428,7 +3428,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "scipy.misc.factorial(n, exact=False)"
+              "scipy.misc.factorial(*args, **kwds)"
             ]
           },
           {
@@ -3660,7 +3660,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "scipy.misc.factorial2(n, exact=False)"
+              "scipy.misc.factorial2(*args, **kwds)"
             ]
           },
           {
@@ -4058,7 +4058,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "scipy.misc.logsumexp(a, axis=None, b=None, keepdims=False, return_sign=False)"
+              "scipy.misc.logsumexp(*args, **kwds)"
             ]
           },
           {
@@ -4184,7 +4184,7 @@
             "name": "scipy.signal.hanning",
             "status": "deprecated",
             "signatures": [
-              "scipy.signal.hanning(M, sym=True)"
+              "scipy.signal.hanning(*args, **kwargs)"
             ],
             "call_syntax": null
           },

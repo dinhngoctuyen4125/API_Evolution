@@ -6,8 +6,8 @@ Quy tắc (không gọi LLM, chạy lại nhiều lần cho cùng kết quả):
   (declared_method_*, declared_methods_changed, public_binding_changed).
 - Bỏ event "signature collapse" của wrapper KHÔNG đổi cách dùng: chữ ký đổi giữa dạng che (chỉ có
   *args/**kwargs) và dạng thật, nhưng wrapper chỉ chuyển tiếp nguyên vẹn (thêm cảnh báo, np.deprecate,
-  alias, lớp con gọi super().__init__(*args, **kwargs)). Ở các milestone đó chữ ký che được thay bằng
-  chữ ký thật gần nhất. Wrapper ĐỔI cách dùng (xem USAGE_CHANGING_FLIPS) giữ nguyên event và chữ ký.
+  alias, lớp con gọi super().__init__(*args, **kwargs)). `api_states` giữ nguyên chữ ký đúng như source
+  (kể cả `(*args, **kwargs)`); chỉ event bị bỏ. Wrapper ĐỔI cách dùng (xem USAGE_CHANGING_FLIPS) giữ event.
 - `__init__` đổi sang `**kwargs: Unpack[X]` (không phải wrapper): nếu mọi tham số cũ đều là khóa của
   TypedDict X (đọc từ source Git của version đó) thì gộp các event parameter_removed/added... của
   API đó ở milestone ấy thành 1 event `positional_to_keyword_only`; nếu không thì giữ event gốc.
@@ -188,49 +188,8 @@ def positional_to_keyword_only(library, version, previous_state, state, hint_pat
     return old
 
 
-def effective_states(milestones, apis, stats):
-    """Chữ ký che được thay bằng chữ ký thật gần nhất (trước, nếu không có thì sau).
-
-    Chỉ thay khi API có mặt liên tục (active/deprecated) từ milestone có chữ ký thật đến milestone
-    cần thay. Nếu giữa chúng API từng vắng mặt hay bị gỡ thì chữ ký che là định nghĩa mới
-    (ví dụ tf.print(*inputs, **kwargs)), không phải wrapper, nên giữ nguyên. Cũng giữ nguyên
-    khi chỗ đổi dạng vào hoặc ra khỏi đoạn che là thay đổi cách dùng thật (USAGE_CHANGING_FLIPS).
-    """
-    result = [m["api_states"] for m in milestones]
-    for api in apis:
-        seq = [state_of(m, api) for m in milestones]
-        opaque = [is_opaque(s) for s in seq]
-        present = [bool(s) and s["status"] in PRESENT for s in seq]
-        real = [i for i, o in enumerate(opaque) if o is False]
-        for i, o in enumerate(opaque):
-            if o is not True or not real or typed_kwargs_name(seq[i]):
-                continue
-            before = [j for j in real if j < i]
-            j = before[-1] if before else real[0]
-            if not all(present[min(i, j):max(i, j) + 1]):
-                continue
-            # Đầu và cuối của đoạn che chứa i.
-            start = i
-            while start > 0 and opaque[start - 1] is True:
-                start -= 1
-            end = i
-            while end + 1 < len(opaque) and opaque[end + 1] is True:
-                end += 1
-            entry = milestones[start]["version"] if start > 0 and opaque[start - 1] is False else None
-            exit_ = milestones[end + 1]["version"] if end + 1 < len(opaque) and opaque[end + 1] is False else None
-            if any(v and (api, v) in USAGE_CHANGING_FLIPS for v in (entry, exit_)):
-                stats["usage_changing_flips_kept"] += 1
-                continue
-            result[i] = [dict(out, signatures=list(seq[j].get("signatures") or []), call_syntax=seq[j].get("call_syntax"))
-                         if out["name"] == api else out for out in result[i]]
-            stats["opaque_states_replaced"] += 1
-    return result
-
-
 def clean_mapping(mapping, stats):
     milestones = mapping["milestones"]
-    apis = [mapping["seed"]["deprecated_api"], mapping["seed"]["replacement_api"]]
-    states = effective_states(milestones, apis, stats)
     kept = []
     previous = None
     for index, milestone in enumerate(milestones):
@@ -293,7 +252,7 @@ def clean_mapping(mapping, stats):
         changes = added + changes
         previous = milestone
         if changes:
-            kept.append({"version": milestone["version"], "api_states": states[index], "changes": changes})
+            kept.append({"version": milestone["version"], "api_states": milestone["api_states"], "changes": changes})
     cleaned = {**mapping, "milestones": [
         {"version": k["version"],
          "compared_to_version": kept[i - 1]["version"] if i else None,

@@ -605,7 +605,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.BeitFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BICUBIC, do_center_crop: bool=True, crop_size: Dict[str, int]=None, rescale_factor: Union[int, float]=1 / 255, do_rescale: bool=True, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, do_reduce_labels: bool=False, **kwargs)"
+              "transformers.BeitFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -676,7 +676,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.BeitFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BICUBIC, do_center_crop: bool=True, crop_size: Dict[str, int]=None, rescale_factor: Union[int, float]=1 / 255, do_rescale: bool=True, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, do_reduce_labels: bool=False, **kwargs)"
+              "transformers.BeitFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -1472,7 +1472,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ConditionalDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.ConditionalDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -1543,7 +1543,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ConditionalDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.ConditionalDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -1661,7 +1661,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ConditionalDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.ConditionalDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -1732,7 +1732,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ConditionalDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.ConditionalDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -1944,7 +1944,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ConditionalDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.ConditionalDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -2812,7 +2812,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ConvNextFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, crop_pct: float=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.ConvNextFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -2883,7 +2883,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ConvNextFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, crop_pct: float=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.ConvNextFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -3564,7 +3564,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DPTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, keep_aspect_ratio: bool=False, ensure_multiple_of: int=1, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.DPTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -3635,7 +3635,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DPTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, keep_aspect_ratio: bool=False, ensure_multiple_of: int=1, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.DPTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -3800,7 +3800,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DPTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, keep_aspect_ratio: bool=False, ensure_multiple_of: int=1, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.DPTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -3871,7 +3871,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DPTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, keep_aspect_ratio: bool=False, ensure_multiple_of: int=1, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.DPTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -3942,7 +3942,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DPTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, keep_aspect_ratio: bool=False, ensure_multiple_of: int=1, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.DPTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -4832,7 +4832,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DeformableDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DeformableDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -4903,7 +4903,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DeformableDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DeformableDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -4974,7 +4974,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DeformableDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DeformableDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -5045,7 +5045,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DeformableDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DeformableDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -5257,7 +5257,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DeformableDetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DeformableDetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -6426,7 +6426,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -6497,7 +6497,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -6568,7 +6568,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -6780,7 +6780,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DetrFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.DetrFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -7540,7 +7540,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DonutFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_thumbnail: bool=True, do_align_long_axis: bool=False, do_pad: bool=True, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.DonutFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -7611,7 +7611,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.DonutFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_thumbnail: bool=True, do_align_long_axis: bool=False, do_pad: bool=True, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.DonutFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -7994,7 +7994,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.GLPNFeatureExtractor(do_resize: bool=True, size_divisor: int=32, resample=PILImageResampling.BILINEAR, do_rescale: bool=True, **kwargs)"
+              "transformers.GLPNFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -8112,7 +8112,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.GLPNFeatureExtractor(do_resize: bool=True, size_divisor: int=32, resample=PILImageResampling.BILINEAR, do_rescale: bool=True, **kwargs)"
+              "transformers.GLPNFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -9006,7 +9006,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.LayoutLMv2FeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, apply_ocr: bool=True, ocr_lang: Optional[str]=None, tesseract_config: Optional[str]='', **kwargs)"
+              "transformers.LayoutLMv2FeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -9091,7 +9091,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.LayoutLMv2FeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, apply_ocr: bool=True, ocr_lang: Optional[str]=None, tesseract_config: Optional[str]='', **kwargs)"
+              "transformers.LayoutLMv2FeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -10460,7 +10460,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MaskFormerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, size_divisor: int=32, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: float=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, ignore_index: Optional[int]=None, reduce_labels: bool=False, **kwargs)"
+              "transformers.MaskFormerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -10625,7 +10625,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MaskFormerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, size_divisor: int=32, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: float=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, ignore_index: Optional[int]=None, reduce_labels: bool=False, **kwargs)"
+              "transformers.MaskFormerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -10696,7 +10696,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MaskFormerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, size_divisor: int=32, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: float=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, ignore_index: Optional[int]=None, reduce_labels: bool=False, **kwargs)"
+              "transformers.MaskFormerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -10814,7 +10814,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MaskFormerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, size_divisor: int=32, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: float=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, ignore_index: Optional[int]=None, reduce_labels: bool=False, **kwargs)"
+              "transformers.MaskFormerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -10979,7 +10979,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MaskFormerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, size_divisor: int=32, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: float=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, ignore_index: Optional[int]=None, reduce_labels: bool=False, **kwargs)"
+              "transformers.MaskFormerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -11417,7 +11417,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileNetV1FeatureExtractor(do_resize: bool=True, size: Optional[Dict[str, int]]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.MobileNetV1FeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -11488,7 +11488,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileNetV1FeatureExtractor(do_resize: bool=True, size: Optional[Dict[str, int]]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.MobileNetV1FeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -11559,7 +11559,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileNetV1FeatureExtractor(do_resize: bool=True, size: Optional[Dict[str, int]]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.MobileNetV1FeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -11630,7 +11630,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileNetV1FeatureExtractor(do_resize: bool=True, size: Optional[Dict[str, int]]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.MobileNetV1FeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -12264,7 +12264,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileViTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_flip_channel_order: bool=True, **kwargs)"
+              "transformers.MobileViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -12382,7 +12382,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileViTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_flip_channel_order: bool=True, **kwargs)"
+              "transformers.MobileViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -12453,7 +12453,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileViTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_flip_channel_order: bool=True, **kwargs)"
+              "transformers.MobileViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -12524,7 +12524,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileViTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_flip_channel_order: bool=True, **kwargs)"
+              "transformers.MobileViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -12595,7 +12595,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileViTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_flip_channel_order: bool=True, **kwargs)"
+              "transformers.MobileViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -12666,7 +12666,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.MobileViTFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_flip_channel_order: bool=True, **kwargs)"
+              "transformers.MobileViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -13848,7 +13848,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.OwlViTFeatureExtractor(do_resize=True, size=None, resample=PILImageResampling.BICUBIC, do_center_crop=False, crop_size=None, do_rescale=True, rescale_factor=1 / 255, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
+              "transformers.OwlViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -13966,7 +13966,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.OwlViTFeatureExtractor(do_resize=True, size=None, resample=PILImageResampling.BICUBIC, do_center_crop=False, crop_size=None, do_rescale=True, rescale_factor=1 / 255, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
+              "transformers.OwlViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -14037,7 +14037,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.OwlViTFeatureExtractor(do_resize=True, size=None, resample=PILImageResampling.BICUBIC, do_center_crop=False, crop_size=None, do_rescale=True, rescale_factor=1 / 255, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
+              "transformers.OwlViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -14629,7 +14629,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.PerceiverFeatureExtractor(do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BICUBIC, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.PerceiverFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -14747,7 +14747,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.PerceiverFeatureExtractor(do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BICUBIC, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.PerceiverFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -15555,7 +15555,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.PoolFormerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, crop_pct: int=0.9, resample: PILImageResampling=PILImageResampling.BICUBIC, do_center_crop: bool=True, crop_size: Dict[str, int]=None, rescale_factor: Union[int, float]=1 / 255, do_rescale: bool=True, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.PoolFormerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -15626,7 +15626,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.PoolFormerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, crop_pct: int=0.9, resample: PILImageResampling=PILImageResampling.BICUBIC, do_center_crop: bool=True, crop_size: Dict[str, int]=None, rescale_factor: Union[int, float]=1 / 255, do_rescale: bool=True, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.PoolFormerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -17134,7 +17134,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.SegformerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, do_reduce_labels: bool=False, **kwargs)"
+              "transformers.SegformerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -17205,7 +17205,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.SegformerFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, do_reduce_labels: bool=False, **kwargs)"
+              "transformers.SegformerFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -18385,7 +18385,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ViTFeatureExtractor(do_resize: bool=True, size: Optional[Dict[str, int]]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.ViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -18456,7 +18456,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ViTFeatureExtractor(do_resize: bool=True, size: Optional[Dict[str, int]]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.ViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -18527,7 +18527,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.ViTFeatureExtractor(do_resize: bool=True, size: Optional[Dict[str, int]]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.ViTFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -19119,7 +19119,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.VideoMAEFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.VideoMAEFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -19190,7 +19190,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.VideoMAEFeatureExtractor(do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_center_crop: bool=True, crop_size: Dict[str, int]=None, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Optional[Union[float, List[float]]]=None, image_std: Optional[Union[float, List[float]]]=None, **kwargs)"
+              "transformers.VideoMAEFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -20059,7 +20059,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.YolosFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.YolosFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -20224,7 +20224,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.YolosFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.YolosFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -20295,7 +20295,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.YolosFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.YolosFeatureExtractor(*args, **kwargs)"
             ]
           },
           {
@@ -20507,7 +20507,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "transformers.YolosFeatureExtractor(format: Union[str, AnnotionFormat]=AnnotionFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
+              "transformers.YolosFeatureExtractor(*args, **kwargs)"
             ]
           },
           {

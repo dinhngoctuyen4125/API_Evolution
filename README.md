@@ -11,9 +11,6 @@ API_Evolution/
 ├── build_api_source_tracks.py                   # Bước 5: truy source và chữ ký khai báo
 ├── build_migration_evolution.py                 # Bước 6: tổng hợp đường tiến hóa cặp API
 ├── clean_migration_evolution.py                 # Bước 6b: làm sạch đường tiến hóa (chỉ giữ event ảnh hưởng cách dùng)
-├── build_callsite_versions.py                   # Bước 7: gán mốc version cho mẫu gọi API O/U
-├── audit_step7.py                               # Bước 8: rà soát version đã gán
-├── build_step7_modified.py                      # Bước 8: tạo bộ mẫu đã sửa
 ├── source_evolution_rules.py                    # Quy tắc phân giải public API và AST
 ├── export_rules/                                # Quy tắc export chung và theo thư viện
 │   ├── __init__.py
@@ -24,8 +21,7 @@ API_Evolution/
 │   ├── torch_binding_rules.py
 │   └── transformers_export_rules.py
 ├── prompts/
-│   ├── migration_evolution.txt                  # Prompt bước 6
-│   └── callsite_version.txt                     # Prompt bước 7
+│   └── migration_evolution.txt                  # Prompt bước 6
 ├── data/
 │   ├── icsme_data/
 │   │   ├── O.json                               # Mẫu gọi API cũ
@@ -39,13 +35,9 @@ API_Evolution/
 │   └── {library}/
 │       ├── api_source_tracks.json               # Kết quả bước 5
 │       ├── migration_evolution.json             # Kết quả bước 6
-│       ├── O_with_versions.json                 # Kết quả bước 7 (tập O)
-│       ├── U_with_versions.json                 # Kết quả bước 7 (tập U)
-│       ├── O_modified.json                      # Kết quả bước 8 (tập O)
-│       ├── U_modified.json                      # Kết quả bước 8 (tập U)
-│       └── *.progress.jsonl                     # Tiến độ bước 7 khi chạy
+│       ├── O_modified.json                      # Mẫu O đã gán version (không đưa vào Git)
+│       └── U_modified.json                      # Mẫu U đã gán version (không đưa vào Git)
 ├── manual_reviews/                              # Bảng tổng hợp để rà soát tay (số mẫu U/O theo mốc của từng cặp)
-├── reports/step7/                               # Báo cáo rà soát bước 8
 ├── cache/{library}/                             # Dữ liệu tải về, không đưa vào Git
 │   ├── docs/{version}/release_notes.html
 │   └── source/                                  # Một Git repository cho mỗi thư viện
@@ -241,33 +233,19 @@ python build_migration_evolution.py --library numpy --provider $provider --resum
 - `changes[]` ghi sự kiện deprecated, thay đổi source hoặc trạng thái API; `source_evidence[]` giữ bằng chứng từ bước 5 nếu có.
 - `from_version` là version gốc của thay đổi, có thể khác `compared_to_version` của mốc.
 
-**Ngoại lệ đã xử lý tay (`deprecated_version` trong `data/api_mapping_versions.json`):** đã đối chiếu với decorator deprecation trong source TensorFlow và SciPy; sửa xong phải chạy lại bước 6 cho đúng các cặp đó (`--mapping-id`), rồi ghép vào file thư viện và chạy bước 6b.
-
-| id | API | Cũ | Mới | Căn cứ |
-| --- | --- | --- | --- | --- |
-| 45 | `scipy.signal.hanning` | 1.9.0 | 1.1.0 | xác định tay; 1.9.0 là mốc `removed` |
-| 116 | `tensorflow.uniform_unit_scaling_initializer` | 2.0.0 | 1.4.0 | marker deprecation trong source từ 1.4.0 |
-| 96 | `tensorflow.initializers.uniform_unit_scaling` | 2.0.0 | 1.4.0 | `@deprecated` trên `UniformUnitScaling` từ 1.4.0, bản đầu có API |
-| 91, 70 | `tensorflow.compat.v1.uniform_unit_scaling_initializer`, `...initializers.uniform_unit_scaling` | 2.0.0 | 1.11.0 | API có mặt từ 1.11.0, `@deprecated` ngay từ bản đó |
-| 76, 77 | `tensorflow.compat.v1.multinomial`, `...random.multinomial` | 2.0.0 | 1.13.1 | xác định tay từ source khi rà soát |
-| 60 | `tensorflow.Print` | 2.0.0 | 1.12.0 | `@deprecated("2018-08-20", "Use tf.print …")` xuất hiện ở 1.12.0 |
-| 64 | `tensorflow.compat.v1.Print` | 2.0.0 | 1.12.0 | cùng hàm `Print` và cùng decorator với id 60, xuất hiện ở 1.12.0 |
-| 105 | `tensorflow.sparse_to_dense` | 2.0.0 | 1.12.0 | `@deprecation.deprecated` xuất hiện ở 1.12.0 |
-
-- `tensorflow.metrics.auc` (id 97) giữ `deprecated_version: 2.0.0`: source không có dấu hiệu deprecation trước khi API bị gỡ ở 2.0.0, nên hai event `deprecated` và `removed` nằm cùng một mốc.
-- `scipy.stats.itemfreq` (51) và `seaborn.despine` (53) có `deprecated_version: null`, không có event `deprecated`.
-- `tensorflow.print` có mặt ở 1.9.0 chỉ như alias của hàm `Print(input_, data, …)` cũ, mất ở 1.10.0–1.11.0 và xuất hiện lại ở 1.12.0 với hàm `print_v2(*inputs, **kwargs)`. Dữ liệu ghi đúng theo source; nhãn `versions` của mẫu O/U chỉ kiểm khớp chữ ký nên vẫn có thể gắn 1.9.0 cho cách gọi kiểu mới.
-
 ## Bước 6b — Làm sạch đường tiến hóa
 
-**Mô tả:** `clean_migration_evolution.py` hậu xử lý `data/{library}/migration_evolution.json`, không gọi LLM và chạy lại nhiều lần cho cùng kết quả. Chạy sau bước 6, và chạy lại mỗi khi ghép output bước 6 mới vào file thư viện.
+**Mô tả:** `clean_migration_evolution.py` hậu xử lý `data/{library}/migration_evolution.json`. Không gọi LLM, chạy lại nhiều lần cho cùng kết quả. Chạy sau bước 6 và sau mỗi lần ghép output bước 6 mới vào file thư viện.
 
 **Quy tắc:**
 
-- Chỉ giữ event ảnh hưởng cách dùng API: lifecycle (`active`, `deprecated`, `removed`), thay đổi tham số và `default_changed`. Bỏ implementation, annotation, đường dẫn source, `class_bases_changed`, `error_message_changed` và các event bề mặt class (`declared_method_*`, `declared_methods_changed`, `public_binding_changed`). Milestone không còn event nào bị bỏ; `compared_to_version` tính lại theo milestone còn lại.
-- `introduced` đổi tên thành `active`. Mọi API có mặt ở milestone đầu tiên đều có một event `active`; API chuyển từ vắng mặt sang gọi được ở mốc sau cũng có `active`.
-- Bỏ event "signature collapse": chữ ký đổi giữa dạng che (chỉ có `*args/**kwargs`) và dạng thật do hàm là wrapper chuyển tiếp nguyên vẹn. Ở các mốc đó, chữ ký che được thay bằng chữ ký thật gần nhất khi API có mặt liên tục. Wrapper có đổi cách dùng được giữ nguyên, liệt kê trong `USAGE_CHANGING_FLIPS` (`DataFrame.transpose` 0.18.1 và 1.0.0, `Styler.render` 1.3.0, `torch.chain_matmul` 1.9.0); mỗi mục đã đọc code wrapper để xác nhận.
-- `__init__` đổi sang `**kwargs: Unpack[X]`: nếu mọi tham số cũ đều là khóa của TypedDict `X` (đọc từ source Git của version đó) thì các event `parameter_removed`/`parameter_added`/… của API ở mốc đó được gộp thành một event `positional_to_keyword_only` (`old_value` là danh sách tham số cũ, `new_value` là `**kwargs: Unpack[X]`). Hiện chỉ áp dụng cho 19 lớp ImageProcessor của Transformers ở 5.4.0. Giá trị mặc định chuyển sang thuộc tính lớp không được ghi nhận.
+- Chỉ giữ event ảnh hưởng cách dùng: lifecycle (`active`, `deprecated`, `removed`), thay đổi tham số, `default_changed`.
+- Bỏ event implementation, annotation, đường dẫn source, `class_bases_changed`, `error_message_changed` và event bề mặt class (`declared_method_*`, `public_binding_changed`).
+- Milestone không còn event nào bị bỏ; `compared_to_version` tính lại theo milestone còn lại.
+- `introduced` đổi tên thành `active`. Mọi API có mặt ở milestone đầu, hoặc chuyển từ vắng mặt sang gọi được ở mốc sau, đều có một event `active`.
+- Wrapper chuyển tiếp nguyên vẹn làm chữ ký đổi giữa dạng che (`*args, **kwargs`) và dạng thật: bỏ event, `api_states` vẫn ghi đúng chữ ký trong source (ví dụ `numpy.product` từ 1.15.0 ghi `(*args, **kwargs)`).
+- Wrapper có đổi cách dùng thì giữ event, liệt kê trong `USAGE_CHANGING_FLIPS`: `DataFrame.transpose` 0.18.1 và 1.0.0, `Styler.render` 1.3.0, `torch.chain_matmul` 1.9.0.
+- `__init__` đổi sang `**kwargs: Unpack[X]`: nếu mọi tham số cũ là khóa của TypedDict `X` (đọc từ source Git) thì gộp thành một event `positional_to_keyword_only`. Hiện chỉ áp dụng cho 19 lớp ImageProcessor của Transformers ở 5.4.0.
 
 **Chạy:**
 
@@ -278,50 +256,38 @@ python clean_migration_evolution.py --dry-run             # chỉ in thống kê
 python clean_migration_evolution.py --output-dir out      # ghi vào out/{library}/migration_evolution.json
 ```
 
-Chạy lại bước 6 cho một cặp: `build_migration_evolution.py --mapping-id N --output ...`, thay mapping đó vào file thư viện, chạy lại script này, rồi ánh xạ lại `versions` của O/U nếu mốc của cặp thay đổi.
+**Chạy lại bước 6 cho một cặp:**
 
-**Kết quả hiện tại:** 145 cặp, 644 milestone (trước khi làm sạch: 1.559) và 1.189 event (trước: 5.489). Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `default_changed` 121, `parameter_kind_changed` 115, `parameter_removed` 96, `removed` 90, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
+- Sửa `deprecated_version` trong `data/api_mapping_versions.json` nếu cần.
+- Chạy `build_migration_evolution.py --library L --mapping-id N --provider openai --output ...`.
+- Thay mapping đó vào file thư viện, chạy lại script này.
+- Ánh xạ lại `versions` của O/U nếu mốc của cặp thay đổi.
 
-**Ánh xạ `versions` của O/U:** các `versions` trong `{O,U}_with_versions.json` ban đầu chọn trên milestone cũ. Mỗi version cũ được đổi sang milestone giữ lại gần nhất không sau nó, và chỉ khi API đích gọi được ở milestone đó. Sau làm sạch không còn version nào ngoài milestone của cặp; 66 mẫu rỗng ngay từ đầu vì không có milestone tương thích (xem `reports/step7/README.md`).
+**`deprecated_version` đã sửa tay** (đối chiếu decorator deprecation trong source):
 
-**Giới hạn đã biết:** 525 event lifecycle không có `source_evidence`; `change_severity` chưa tính lại; chưa xác minh baseline của 7 cặp (pytorch 16, 21, 29–32 và tensorflow 78); đổi default hay hành vi mà source không thể hiện không có trong dữ liệu.
+- 45 `scipy.signal.hanning`: 1.1.0.
+- 96, 116: 1.4.0.
+- 70, 91: 1.11.0.
+- 76, 77: 1.13.1.
+- 60, 64, 105: 1.12.0.
+- 97 `tensorflow.metrics.auc` giữ 2.0.0: source không có dấu hiệu deprecation trước khi bị gỡ nên `deprecated` và `removed` cùng một mốc.
+- 51 `scipy.stats.itemfreq` và 53 `seaborn.despine`: `deprecated_version` null, không có event `deprecated`.
 
-## Bước 7 — Gán các mốc version khả dĩ cho lời gọi API
+**Kết quả hiện tại:**
 
-**Mô tả:** đọc `data/{library}/migration_evolution.json`. Với từng mẫu trong `O.json` và `U.json`, trích `api_call` rồi dùng LLM chọn các mốc có trạng thái phù hợp. Model so lời gọi với từng chữ ký trong `signatures`; khi danh sách rỗng, model dùng `call_syntax` của indexer hoặc ufunc.
+- 145 cặp, 644 milestone (trước: 1.559), 1.189 event (trước: 5.489).
+- Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `default_changed` 121, `parameter_kind_changed` 115, `parameter_removed` 96, `removed` 90, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
 
-**Chạy từng thư viện:**
+**`versions` của O/U:**
 
-```powershell
-python build_callsite_versions.py --library numpy --file O --dry-run
-python build_callsite_versions.py --library numpy --file O
-python build_callsite_versions.py --library numpy --file U
+- `versions` trong `{O,U}_modified.json` được ánh xạ sang milestone giữ lại gần nhất không sau version cũ, và chỉ khi API đích gọi được ở milestone đó.
+- Sau làm sạch không còn version nào ngoài milestone của cặp.
+- Script gán version cho mẫu (bước 7, 8 cũ) đã xóa khỏi repo, còn trong lịch sử Git.
 
-# Hoặc chạy thử 10 mẫu O rồi tiếp tục
-python build_callsite_versions.py --library numpy --file O --max-samples 10
-python build_callsite_versions.py --library numpy --file O --resume
+**Giới hạn và điểm cần biết:**
 
-# Mặc định tối đa 8 workers
-python build_callsite_versions.py --library numpy --file O --provider openai --workers 4 --resume
-```
-
-**Output:** `data/{library}/O_with_versions.json` hoặc `U_with_versions.json`.
-
-- Mỗi mẫu giữ nguyên các trường đầu vào, thêm `api_call` (lời gọi API) ngay trước `versions[]`. Model dùng `api_call` thay cho `reference` để chọn các **mốc của timeline** phù hợp.
-- `--max-samples` tạo output một phần; `--resume` dùng file tiến độ cùng phiên bản prompt để xử lý các mẫu còn lại.
-
-## Bước 8 — Rà soát và sửa version
-
-**Mô tả:**
-
-- `audit_step7.py` kiểm tra tĩnh kết quả bước 7 bằng `signatures`/`call_syntax` trong `migration_evolution.json`; ghi ba CSV để rà soát (xem [hướng dẫn](reports/step7/README.md)).
-- `build_step7_modified.py` dùng `invalid_selected_versions.csv`, `possible_omitted_versions.csv` và các dòng `possible_false_negative` trong `empty_samples_audit.csv` để xóa/thêm `versions`.
-
-**Chạy:**
-
-```powershell
-python audit_step7.py
-python build_step7_modified.py
-```
-
-**Output:** các CSV trong `reports/step7/output/` và `data/{library}/O_modified.json`, `U_modified.json`.
+- `tensorflow.print`: ở 1.9.0 là alias của `Print(input_, data, …)`, bị gỡ ở 1.10.0–1.11.0, quay lại ở 1.12.0 thành `print_v2(*inputs, **kwargs)`. Chuỗi `active → removed → active` (mapping 60, 64) đúng theo source.
+- 525 event lifecycle không có `source_evidence` (292 `active`, 143 `deprecated`, 90 `removed`): `active` và `removed` suy ra từ `api_source_tracks.json`, `deprecated` lấy từ `deprecated_version`.
+- `change_severity` chưa tính lại.
+- Chưa xác minh baseline của 7 cặp (pytorch 16, 21, 29–32 và tensorflow 78).
+- Đổi default hay hành vi mà source không thể hiện không có trong dữ liệu.

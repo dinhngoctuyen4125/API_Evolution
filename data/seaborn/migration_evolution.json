@@ -1091,7 +1091,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "seaborn.factorplot(x=None, y=None, hue=None, data=None, row=None, col=None, col_wrap=None, estimator=np.mean, ci=95, n_boot=1000, units=None, order=None, hue_order=None, row_order=None, col_order=None, kind='point', size=4, aspect=1, orient=None, color=None, palette=None, legend=True, legend_out=True, sharex=True, sharey=True, margin_titles=False, facet_kws=None, **kwargs)"
+              "seaborn.factorplot(*args, **kwargs)"
             ]
           },
           {
@@ -1137,7 +1137,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "seaborn.factorplot(x=None, y=None, hue=None, data=None, row=None, col=None, col_wrap=None, estimator=np.mean, ci=95, n_boot=1000, units=None, order=None, hue_order=None, row_order=None, col_order=None, kind='point', size=4, aspect=1, orient=None, color=None, palette=None, legend=True, legend_out=True, sharex=True, sharey=True, margin_titles=False, facet_kws=None, **kwargs)"
+              "seaborn.factorplot(*args, **kwargs)"
             ]
           },
           {
@@ -1222,7 +1222,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "seaborn.factorplot(x=None, y=None, hue=None, data=None, row=None, col=None, col_wrap=None, estimator=np.mean, ci=95, n_boot=1000, units=None, order=None, hue_order=None, row_order=None, col_order=None, kind='point', size=4, aspect=1, orient=None, color=None, palette=None, legend=True, legend_out=True, sharex=True, sharey=True, margin_titles=False, facet_kws=None, **kwargs)"
+              "seaborn.factorplot(*args, **kwargs)"
             ]
           },
           {

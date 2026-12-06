@@ -333,7 +333,7 @@
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "numpy.alltrue(a, axis=None, out=None, keepdims=np._NoValue)"
+              "numpy.alltrue(*args, **kwargs)"
             ]
           },
           {
@@ -390,7 +390,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "numpy.alltrue(a, axis=None, out=None, keepdims=np._NoValue)"
+              "numpy.alltrue(*args, **kwargs)"
             ]
           },
           {
@@ -574,7 +574,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "numpy.cumproduct(a, axis=None, dtype=None, out=None)"
+              "numpy.cumproduct(*args, **kwargs)"
             ]
           },
           {
@@ -938,7 +938,7 @@
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "numpy.product(a, axis=None, dtype=None, out=None, keepdims=np._NoValue)"
+              "numpy.product(*args, **kwargs)"
             ]
           },
           {
@@ -995,7 +995,7 @@
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "numpy.product(a, axis=None, dtype=None, out=None, keepdims=np._NoValue)"
+              "numpy.product(*args, **kwargs)"
             ]
           },
           {
@@ -1052,7 +1052,7 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "numpy.product(a, axis=None, dtype=None, out=None, keepdims=np._NoValue)"
+              "numpy.product(*args, **kwargs)"
             ]
           },
           {
