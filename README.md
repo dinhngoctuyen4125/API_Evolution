@@ -251,6 +251,7 @@ python build_migration_evolution.py --library numpy --provider $provider --resum
 | 91, 70 | `tensorflow.compat.v1.uniform_unit_scaling_initializer`, `...initializers.uniform_unit_scaling` | 2.0.0 | 1.11.0 | API có mặt từ 1.11.0, `@deprecated` ngay từ bản đó |
 | 76, 77 | `tensorflow.compat.v1.multinomial`, `...random.multinomial` | 2.0.0 | 1.13.1 | xác định tay từ source khi rà soát |
 | 60 | `tensorflow.Print` | 2.0.0 | 1.12.0 | `@deprecated("2018-08-20", "Use tf.print …")` xuất hiện ở 1.12.0 |
+| 64 | `tensorflow.compat.v1.Print` | 2.0.0 | 1.12.0 | cùng hàm `Print` và cùng decorator với id 60, xuất hiện ở 1.12.0 |
 | 105 | `tensorflow.sparse_to_dense` | 2.0.0 | 1.12.0 | `@deprecation.deprecated` xuất hiện ở 1.12.0 |
 
 - `tensorflow.metrics.auc` (id 97) giữ `deprecated_version: 2.0.0`: source không có dấu hiệu deprecation trước khi API bị gỡ ở 2.0.0, nên hai event `deprecated` và `removed` nằm cùng một mốc.
@@ -279,7 +280,7 @@ python clean_migration_evolution.py --output-dir out      # ghi vào out/{librar
 
 Chạy lại bước 6 cho một cặp: `build_migration_evolution.py --mapping-id N --output ...`, thay mapping đó vào file thư viện, chạy lại script này, rồi ánh xạ lại `versions` của O/U nếu mốc của cặp thay đổi.
 
-**Kết quả hiện tại:** 145 cặp, 645 milestone (trước khi làm sạch: 1.559) và 1.189 event (trước: 5.489). Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `default_changed` 121, `parameter_kind_changed` 115, `parameter_removed` 96, `removed` 90, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
+**Kết quả hiện tại:** 145 cặp, 644 milestone (trước khi làm sạch: 1.559) và 1.189 event (trước: 5.489). Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `default_changed` 121, `parameter_kind_changed` 115, `parameter_removed` 96, `removed` 90, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
 
 **Ánh xạ `versions` của O/U:** các `versions` trong `{O,U}_with_versions.json` ban đầu chọn trên milestone cũ. Mỗi version cũ được đổi sang milestone giữ lại gần nhất không sau nó, và chỉ khi API đích gọi được ở milestone đó. Sau làm sạch không còn version nào ngoài milestone của cặp; 66 mẫu rỗng ngay từ đầu vì không có milestone tương thích (xem `reports/step7/README.md`).
 

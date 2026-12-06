@@ -850,7 +850,7 @@
       "deprecated_api": "tensorflow.compat.v1.Print",
       "replacement_api": "tensorflow.print"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.12.0",
     "milestones": [
       {
         "version": "1.9.0",
@@ -859,16 +859,16 @@
           {
             "name": "tensorflow.compat.v1.Print",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -892,14 +892,14 @@
           {
             "name": "tensorflow.compat.v1.Print",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -923,16 +923,16 @@
           {
             "name": "tensorflow.compat.v1.Print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.Print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -955,54 +955,19 @@
         "api_states": [
           {
             "name": "tensorflow.compat.v1.Print",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.compat.v1.Print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
-          },
-          {
-            "name": "tensorflow.print",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.print(*inputs, **kwargs)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "tensorflow.print",
-            "type": "active",
-            "parameter": null,
-            "old_value": "absent",
-            "new_value": "present",
-            "from_version": "1.11.0",
-            "source": "data/tensorflow/api_source_tracks.json",
-            "replace_to": null,
-            "source_evidence": []
-          }
-        ]
-      },
-      {
-        "version": "2.0.0",
-        "compared_to_version": "1.12.0",
-        "api_states": [
-          {
-            "name": "tensorflow.compat.v1.Print",
             "status": "deprecated",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.Print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.print(*inputs, **kwargs)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -1016,12 +981,23 @@
             "source": "data/api_mapping_versions.json#id=64",
             "replace_to": null,
             "source_evidence": []
+          },
+          {
+            "api": "tensorflow.print",
+            "type": "active",
+            "parameter": null,
+            "old_value": "absent",
+            "new_value": "present",
+            "from_version": "1.11.0",
+            "source": "data/tensorflow/api_source_tracks.json",
+            "replace_to": null,
+            "source_evidence": []
           }
         ]
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "997643f4462459d0773e177352c81f6a1a4068f1b9e4b70d15cac22b46698264"
+    "input_digest": "490aa9054593fa004d4c57ddb2cd7ba3c7c45760477d6f22f54a3fcc43e65167"
   },
   {
     "mapping_id": 65,

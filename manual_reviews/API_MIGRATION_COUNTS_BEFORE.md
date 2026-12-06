@@ -445,10 +445,10 @@ tensorflow.arg_min → tensorflow.math.argmin
 
 tensorflow.compat.v1.Print → tensorflow.print
 
-| Version | 1.9.0 | 1.10.0 | 1.11.0 | 1.12.0 | 2.0.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: |
-| U | 34 | 0 | 0 | 78 | 78 |
-| O | 0 | 0 | 21 | 21 | 21 |
+| Version | 1.9.0 | 1.10.0 | 1.11.0 | 1.12.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 34 | 0 | 0 | 78 |
+| O | 0 | 0 | 21 | 21 |
 
 tensorflow.compat.v1.all_variables → tensorflow.global_variables
 
