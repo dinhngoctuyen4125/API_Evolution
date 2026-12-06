@@ -312,7 +312,7 @@
     "library": "scipy",
     "deprecated_api": "scipy.signal.hanning",
     "replacement_api": "scipy.signal.windows.hann",
-    "deprecated_version": "1.9.0"
+    "deprecated_version": "1.1.0"
   },
   {
     "id": 46,

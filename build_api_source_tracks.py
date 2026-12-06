@@ -27,7 +27,7 @@ from export_rules.source_signature_rules import (
 )
 from export_rules.tensorflow_export_rules import (
     export_index, export_query, export_source_paths, legacy_public_root_absent,
-    lookup_tensorflow_export,
+    lookup_tensorflow_export, resolve_query_alias,
     lookup_tensorflow_generated_div, lookup_tensorflow_generated_substr,
     prepare_candidate_paths,
 )
@@ -280,7 +280,7 @@ def find_public_api(reader, record, api):
             return missing, None, []
 
     if reader.library == "tensorflow":
-        if legacy_public_root_absent(reader, sha, api):
+        if legacy_public_root_absent(reader, sha, resolve_query_alias(api)):
             resolved.status, resolved.reason = "absent", "public_name_filtered_from_source"
             return resolved, None, []
         tf_binding, reason = lookup_tensorflow_export(

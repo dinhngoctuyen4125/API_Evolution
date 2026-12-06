@@ -13,8 +13,23 @@ from source_evolution_rules import Resolution, dotted, module_statements
 _prepared_candidate_paths = {}
 
 
+# Tên API trong dataset -> tên dùng để tra source. Các lớp này từ TF 2.4 chỉ còn
+# nằm trong danh sách `v1=[...]` của @tf_export, nên tên `tensorflow.X` (API v2)
+# luôn là absent. Giữ tên gốc trong output, nhưng tra source như `compat.v1.X`.
+_QUERY_ALIASES = {
+    "tensorflow.mixed_precision.DynamicLossScale":
+        "tensorflow.compat.v1.mixed_precision.DynamicLossScale",
+    "tensorflow.mixed_precision.FixedLossScale":
+        "tensorflow.compat.v1.mixed_precision.FixedLossScale",
+}
+
+
+def resolve_query_alias(api):
+    return _QUERY_ALIASES.get(api, api)
+
+
 def export_query(api, version):
-    name = api.removeprefix("tensorflow.")
+    name = resolve_query_alias(api).removeprefix("tensorflow.")
     if name.startswith("compat.v1."):
         return name.removeprefix("compat.v1."), 1
     return name, 1 if int(version.split(".", 1)[0]) < 2 else 2
@@ -41,6 +56,7 @@ def compat_v1_generated(reader, sha):
 
 def golden_export_status(reader, sha, api, version):
     """Read checked-in API golden files when they describe this public namespace."""
+    api = resolve_query_alias(api)
     if api.startswith("tensorflow.compat.v1."):
         generated = compat_v1_generated(reader, sha)
         if generated is False:
@@ -485,6 +501,7 @@ def lookup_tensorflow_export(reader, sha, api, version):
     """Resolve a generated TensorFlow API to its decorated Python definition."""
     if reader.library != "tensorflow" or not api.startswith("tensorflow."):
         return None, None
+    api = resolve_query_alias(api)
     name, generation = export_query(api, version)
     if api.startswith("tensorflow.compat.v1.") \
             and compat_v1_generated(reader, sha) is False:

@@ -23,9 +23,11 @@ python audit_step7.py
 
 Trong các bảng dưới đây, mỗi ô là **số mẫu**; một mẫu có thể đóng góp nhiều **mốc version** vào CSV.
 
+**Lưu ý về timeline:** số liệu dưới đây chạy trên `migration_evolution.json` đã làm sạch bằng `clean_migration_evolution.py` (chỉ giữ event ảnh hưởng cách dùng API). Các milestone không còn event nào bị bỏ, và `versions` của mẫu được ánh xạ sang milestone còn lại gần nhất đứng trước. Vì vậy số mốc nghi sai và nghi thiếu giảm so với bản chạy trên timeline chưa làm sạch (202 → 71 và 329 → 133); số mẫu `versions=[]` không đổi.
+
 ## 2. Có `versions` nhưng nghi gán sai
 
-- **59 mẫu, 202 mốc** trong [invalid_selected_versions.csv](output/invalid_selected_versions.csv).
+- **59 mẫu, 71 mốc** trong [invalid_selected_versions.csv](output/invalid_selected_versions.csv).
 
 | Thư viện | O: số mẫu | U: số mẫu |
 |---|---:|---:|
@@ -46,24 +48,24 @@ Trong các bảng dưới đây, mỗi ô là **số mẫu**; một mẫu có th
 
 ## 3. Có `versions` nhưng nghi gán thiếu
 
-**116 mẫu, 329 mốc** trong [possible_omitted_versions.csv](output/possible_omitted_versions.csv).
+**81 mẫu, 133 mốc** trong [possible_omitted_versions.csv](output/possible_omitted_versions.csv).
 
 | Thư viện | O: số mẫu | U: số mẫu |
 |---|---:|---:|
 | numpy | 2 | 0 |
-| pandas | 0 | 4 |
+| pandas | 0 | 1 |
 | pytorch | 2 | 8 |
 | scikit-learn | 1 | 14 |
 | scipy | 1 | 8 |
 | seaborn | 14 | 4 |
-| tensorflow | 0 | 56 |
+| tensorflow | 0 | 24 |
 | transformers | 1 | 1 |
-| **Tổng** | **21** | **95** |
+| **Tổng** | **21** | **60** |
 
-- **numpy:** `product`/`cumproduct`; **pandas:** `DataFrame.loc`/`transpose`.
-- **pytorch:** chủ yếu `interpolate`, thêm `cholesky` và các API `linalg`; **scikit-learn:** chủ yếu `GaussianMixture`, `SimpleImputer` và `fetch_openml`.
+- **numpy:** `product`/`cumproduct`; **pandas:** `DataFrame.transpose`.
+- **pytorch:** chủ yếu `interpolate`, thêm `cholesky` và `linalg.qr`/`linalg.svd`; **scikit-learn:** chủ yếu `GaussianMixture`, `SimpleImputer` và `fetch_openml`.
 - **scipy:** `special.comb` và `misc.logsumexp`; **seaborn:** `tsplot` và `lineplot`.
-- **tensorflow:** chủ yếu `cast` và `global_variables_initializer`; **transformers:** hai API xử lý ảnh `SegformerFeatureExtractor`/`ConvNextImageProcessor`.
+- **tensorflow:** chủ yếu `global_variables_initializer` (20 mẫu), thêm `global_variables` và `print`; **transformers:** hai API xử lý ảnh `SegformerFeatureExtractor`/`ConvNextImageProcessor`.
 
 ## 4. `versions=[]`
 
