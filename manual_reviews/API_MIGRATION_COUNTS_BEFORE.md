@@ -1,6 +1,6 @@
 # Đường tiến hóa của 145 cặp API
 
-Mỗi cột là một mốc version trong đường tiến hóa. Mỗi số là lượng mẫu U/O ứng với cặp API và version đó, theo `U_modified.json` và `O_modified.json`. Đường tiến hóa là bản đã làm sạch bằng `clean_migration_evolution.py` (chỉ giữ mốc có thay đổi ảnh hưởng cách dùng).
+Mỗi cột là một mốc version trong đường tiến hóa. Mỗi số là lượng mẫu U/O ứng với cặp API và version đó, theo `U_icse.json` và `O_icse.json`. Đường tiến hóa là bản đã làm sạch bằng `clean_migration_evolution.py` (chỉ giữ mốc có thay đổi ảnh hưởng cách dùng).
 
 numpy.alltrue → numpy.all
 

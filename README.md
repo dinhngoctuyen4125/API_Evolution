@@ -35,8 +35,8 @@ API_Evolution/
 │   └── {library}/
 │       ├── api_source_tracks.json               # Kết quả bước 5
 │       ├── migration_evolution.json             # Kết quả bước 6
-│       ├── O_modified.json                      # Mẫu O đã gán version (không đưa vào Git)
-│       └── U_modified.json                      # Mẫu U đã gán version (không đưa vào Git)
+│       ├── O_icse.json                          # Mẫu O đã gán version (không đưa vào Git)
+│       └── U_icse.json                          # Mẫu U đã gán version (không đưa vào Git)
 ├── manual_reviews/                              # Bảng tổng hợp để rà soát tay (số mẫu U/O theo mốc của từng cặp)
 ├── cache/{library}/                             # Dữ liệu tải về, không đưa vào Git
 │   ├── docs/{version}/release_notes.html
@@ -280,7 +280,7 @@ python clean_migration_evolution.py --output-dir out      # ghi vào out/{librar
 
 **`versions` của O/U:**
 
-- `versions` trong `{O,U}_modified.json` được ánh xạ sang milestone giữ lại gần nhất không sau version cũ, và chỉ khi API đích gọi được ở milestone đó.
+- `versions` trong `{O,U}_icse.json` được ánh xạ sang milestone giữ lại gần nhất không sau version cũ, và chỉ khi API đích gọi được ở milestone đó.
 - Sau làm sạch không còn version nào ngoài milestone của cặp.
 - Script gán version cho mẫu (bước 7, 8 cũ) đã xóa khỏi repo, còn trong lịch sử Git.
 
