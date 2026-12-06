@@ -56,7 +56,6 @@ def compat_v1_generated(reader, sha):
 
 def golden_export_status(reader, sha, api, version):
     """Read checked-in API golden files when they describe this public namespace."""
-    api = resolve_query_alias(api)
     if api.startswith("tensorflow.compat.v1."):
         generated = compat_v1_generated(reader, sha)
         if generated is False:

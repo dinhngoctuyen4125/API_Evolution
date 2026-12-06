@@ -6,7 +6,7 @@
       "deprecated_api": "tensorflow.Print",
       "replacement_api": "tensorflow.print"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.12.0",
     "milestones": [
       {
         "version": "0.12.0",
@@ -15,16 +15,16 @@
           {
             "name": "tensorflow.Print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.Print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -48,18 +48,18 @@
           {
             "name": "tensorflow.Print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.Print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -83,16 +83,16 @@
           {
             "name": "tensorflow.Print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.Print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -115,22 +115,33 @@
         "api_states": [
           {
             "name": "tensorflow.Print",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.Print(input_, data, message=None, first_n=None, summarize=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.print(*inputs, **kwargs)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
+          {
+            "api": "tensorflow.Print",
+            "type": "deprecated",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "tensorflow.print",
+            "from_version": null,
+            "source": "data/api_mapping_versions.json#id=60",
+            "replace_to": null,
+            "source_evidence": []
+          },
           {
             "api": "tensorflow.print",
             "type": "active",
@@ -151,30 +162,19 @@
           {
             "name": "tensorflow.Print",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.print",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.print(*inputs, **kwargs)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
-          {
-            "api": "tensorflow.Print",
-            "type": "deprecated",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "tensorflow.print",
-            "from_version": null,
-            "source": "data/api_mapping_versions.json#id=60",
-            "replace_to": null,
-            "source_evidence": []
-          },
           {
             "api": "tensorflow.Print",
             "type": "removed",
@@ -190,7 +190,7 @@
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "910afdafbd21af2538e3c20bb9cb1779138b8cd91dfe80c70757e08015496b06"
+    "input_digest": "1b827e9558d39c4baa0f9cbfb7f6080954b2951e5cfdc66ca1bebf44143f0a64"
   },
   {
     "mapping_id": 61,
@@ -1843,7 +1843,7 @@
       "deprecated_api": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
       "replacement_api": "tensorflow.initializers.variance_scaling"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.11.0",
     "milestones": [
       {
         "version": "1.4.0",
@@ -1852,16 +1852,16 @@
           {
             "name": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -1885,16 +1885,16 @@
           {
             "name": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='truncated_normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -1953,22 +1953,33 @@
         "api_states": [
           {
             "name": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.compat.v1.initializers.uniform_unit_scaling(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='truncated_normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
+          {
+            "api": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
+            "type": "deprecated",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "tensorflow.initializers.variance_scaling",
+            "from_version": null,
+            "source": "data/api_mapping_versions.json#id=70",
+            "replace_to": null,
+            "source_evidence": []
+          },
           {
             "api": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
             "type": "active",
@@ -1989,30 +2000,19 @@
           {
             "name": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
             "status": "deprecated",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.initializers.uniform_unit_scaling(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
-          {
-            "api": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
-            "type": "deprecated",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "tensorflow.initializers.variance_scaling",
-            "from_version": null,
-            "source": "data/api_mapping_versions.json#id=70",
-            "replace_to": null,
-            "source_evidence": []
-          },
           {
             "api": "tensorflow.initializers.variance_scaling",
             "type": "removed",
@@ -2028,7 +2028,7 @@
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "4bd92d7c318f5602d5066385353ad143206cc9d4b2864fce561cd49010f1ee83"
+    "input_digest": "a8472e8e1254c5f149ce340af22df08c953759d5622b7b6519d343ef081c06f2"
   },
   {
     "mapping_id": 71,
@@ -2760,7 +2760,7 @@
       "deprecated_api": "tensorflow.compat.v1.multinomial",
       "replacement_api": "tensorflow.random.categorical"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.13.1",
     "milestones": [
       {
         "version": "1.11.0",
@@ -2769,16 +2769,16 @@
           {
             "name": "tensorflow.compat.v1.multinomial",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.multinomial(logits, num_samples, seed=None, name=None, output_dtype=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.random.categorical",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -2801,54 +2801,19 @@
         "api_states": [
           {
             "name": "tensorflow.compat.v1.multinomial",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.compat.v1.multinomial(logits, num_samples, seed=None, name=None, output_dtype=None)"
-            ]
-          },
-          {
-            "name": "tensorflow.random.categorical",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.random.categorical(logits, num_samples, dtype=None, seed=None, name=None)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "tensorflow.random.categorical",
-            "type": "active",
-            "parameter": null,
-            "old_value": "absent",
-            "new_value": "present",
-            "from_version": "1.12.3",
-            "source": "data/tensorflow/api_source_tracks.json",
-            "replace_to": null,
-            "source_evidence": []
-          }
-        ]
-      },
-      {
-        "version": "2.0.0",
-        "compared_to_version": "1.13.1",
-        "api_states": [
-          {
-            "name": "tensorflow.compat.v1.multinomial",
             "status": "deprecated",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.multinomial(logits, num_samples, seed=None, name=None, output_dtype=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.random.categorical",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.random.categorical(logits, num_samples, dtype=None, seed=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -2862,12 +2827,23 @@
             "source": "data/api_mapping_versions.json#id=76",
             "replace_to": null,
             "source_evidence": []
+          },
+          {
+            "api": "tensorflow.random.categorical",
+            "type": "active",
+            "parameter": null,
+            "old_value": "absent",
+            "new_value": "present",
+            "from_version": "1.12.3",
+            "source": "data/tensorflow/api_source_tracks.json",
+            "replace_to": null,
+            "source_evidence": []
           }
         ]
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "4f9f7a8cb51cff789d7ff01e5698fc92a6df7e2cea7fc1b304e85c34ee976ee4"
+    "input_digest": "67523a80669ebf24ee062d1ec7e6713a5c806c65ce978adf7eec05476c1f5e15"
   },
   {
     "mapping_id": 77,
@@ -2876,7 +2852,7 @@
       "deprecated_api": "tensorflow.compat.v1.random.multinomial",
       "replacement_api": "tensorflow.random.categorical"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.13.1",
     "milestones": [
       {
         "version": "1.12.0",
@@ -2885,16 +2861,16 @@
           {
             "name": "tensorflow.compat.v1.random.multinomial",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.random.multinomial(logits, num_samples, seed=None, name=None, output_dtype=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.random.categorical",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -2917,54 +2893,19 @@
         "api_states": [
           {
             "name": "tensorflow.compat.v1.random.multinomial",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.compat.v1.random.multinomial(logits, num_samples, seed=None, name=None, output_dtype=None)"
-            ]
-          },
-          {
-            "name": "tensorflow.random.categorical",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.random.categorical(logits, num_samples, dtype=None, seed=None, name=None)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "tensorflow.random.categorical",
-            "type": "active",
-            "parameter": null,
-            "old_value": "absent",
-            "new_value": "present",
-            "from_version": "1.12.3",
-            "source": "data/tensorflow/api_source_tracks.json",
-            "replace_to": null,
-            "source_evidence": []
-          }
-        ]
-      },
-      {
-        "version": "2.0.0",
-        "compared_to_version": "1.13.1",
-        "api_states": [
-          {
-            "name": "tensorflow.compat.v1.random.multinomial",
             "status": "deprecated",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.random.multinomial(logits, num_samples, seed=None, name=None, output_dtype=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.random.categorical",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.random.categorical(logits, num_samples, dtype=None, seed=None, name=None)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -2978,12 +2919,23 @@
             "source": "data/api_mapping_versions.json#id=77",
             "replace_to": null,
             "source_evidence": []
+          },
+          {
+            "api": "tensorflow.random.categorical",
+            "type": "active",
+            "parameter": null,
+            "old_value": "absent",
+            "new_value": "present",
+            "from_version": "1.12.3",
+            "source": "data/tensorflow/api_source_tracks.json",
+            "replace_to": null,
+            "source_evidence": []
           }
         ]
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "db46337008d2728e6ad4c3a7e810106dffd6a3c8bba2d8c510eaf8890bdb47d1"
+    "input_digest": "a220cf79c47b872f7a620ef82d4d46cb15277403075dfc1b84caf72456c833bb"
   },
   {
     "mapping_id": 78,
@@ -5130,7 +5082,7 @@
       "deprecated_api": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
       "replacement_api": "tensorflow.initializers.variance_scaling"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.11.0",
     "milestones": [
       {
         "version": "1.4.0",
@@ -5139,16 +5091,16 @@
           {
             "name": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -5172,16 +5124,16 @@
           {
             "name": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='truncated_normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -5240,22 +5192,33 @@
         "api_states": [
           {
             "name": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.compat.v1.uniform_unit_scaling_initializer(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='truncated_normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
+          {
+            "api": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
+            "type": "deprecated",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "tensorflow.initializers.variance_scaling",
+            "from_version": null,
+            "source": "data/api_mapping_versions.json#id=91",
+            "replace_to": null,
+            "source_evidence": []
+          },
           {
             "api": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
             "type": "active",
@@ -5276,30 +5239,19 @@
           {
             "name": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
             "status": "deprecated",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.compat.v1.uniform_unit_scaling_initializer(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
-          {
-            "api": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
-            "type": "deprecated",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "tensorflow.initializers.variance_scaling",
-            "from_version": null,
-            "source": "data/api_mapping_versions.json#id=91",
-            "replace_to": null,
-            "source_evidence": []
-          },
           {
             "api": "tensorflow.initializers.variance_scaling",
             "type": "removed",
@@ -5315,7 +5267,7 @@
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "28e99a268b372190e97b3f8ad0c4849c8d6dbd5ce309931a5f8dd4e2aaec8477"
+    "input_digest": "d43fd58544baecc02f929ac8112c5b30a4d168eda1be35602a8c4948d2c5cefa"
   },
   {
     "mapping_id": 92,
@@ -5956,7 +5908,7 @@
       "deprecated_api": "tensorflow.initializers.uniform_unit_scaling",
       "replacement_api": "tensorflow.initializers.variance_scaling"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.4.0",
     "milestones": [
       {
         "version": "1.4.0",
@@ -5964,22 +5916,33 @@
         "api_states": [
           {
             "name": "tensorflow.initializers.uniform_unit_scaling",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.initializers.uniform_unit_scaling(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
+          {
+            "api": "tensorflow.initializers.uniform_unit_scaling",
+            "type": "deprecated",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "tensorflow.initializers.variance_scaling",
+            "from_version": null,
+            "source": "data/api_mapping_versions.json#id=96",
+            "replace_to": null,
+            "source_evidence": []
+          },
           {
             "api": "tensorflow.initializers.uniform_unit_scaling",
             "type": "active",
@@ -6010,19 +5973,19 @@
         "api_states": [
           {
             "name": "tensorflow.initializers.uniform_unit_scaling",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.initializers.uniform_unit_scaling(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='truncated_normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -6082,28 +6045,17 @@
           {
             "name": "tensorflow.initializers.uniform_unit_scaling",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
-          {
-            "api": "tensorflow.initializers.uniform_unit_scaling",
-            "type": "deprecated",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "tensorflow.initializers.variance_scaling",
-            "from_version": null,
-            "source": "data/api_mapping_versions.json#id=96",
-            "replace_to": null,
-            "source_evidence": []
-          },
           {
             "api": "tensorflow.initializers.uniform_unit_scaling",
             "type": "removed",
@@ -6130,7 +6082,7 @@
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "97afef14839631c77f774dacc0aa775f5e057806095d94dc981c0d93af0d4eeb"
+    "input_digest": "30234140915d268e581947e944566713cf5a597babebae5bbd79b15b5279b943"
   },
   {
     "mapping_id": 97,
@@ -7780,7 +7732,7 @@
       "deprecated_api": "tensorflow.sparse_to_dense",
       "replacement_api": "tensorflow.sparse.to_dense"
     },
-    "deprecated_version": "2.0.0",
+    "deprecated_version": "1.12.0",
     "milestones": [
       {
         "version": "0.12.0",
@@ -7789,16 +7741,16 @@
           {
             "name": "tensorflow.sparse_to_dense",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.sparse_to_dense(sparse_indices, output_shape, sparse_values, default_value=0, validate_indices=True, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.sparse.to_dense",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -7821,22 +7773,33 @@
         "api_states": [
           {
             "name": "tensorflow.sparse_to_dense",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.sparse_to_dense(sparse_indices, output_shape, sparse_values, default_value=0, validate_indices=True, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.sparse.to_dense",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.sparse.to_dense(sp_input, default_value=0, validate_indices=True, name=None)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
+          {
+            "api": "tensorflow.sparse_to_dense",
+            "type": "deprecated",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "tensorflow.sparse.to_dense",
+            "from_version": null,
+            "source": "data/api_mapping_versions.json#id=105",
+            "replace_to": null,
+            "source_evidence": []
+          },
           {
             "api": "tensorflow.sparse.to_dense",
             "type": "active",
@@ -7856,19 +7819,19 @@
         "api_states": [
           {
             "name": "tensorflow.sparse_to_dense",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.sparse_to_dense(sparse_indices, output_shape, sparse_values, default_value=0, validate_indices=True, name=None)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.sparse.to_dense",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.sparse.to_dense(sp_input, default_value=None, validate_indices=True, name=None)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -7928,30 +7891,19 @@
           {
             "name": "tensorflow.sparse_to_dense",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.sparse.to_dense",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.sparse.to_dense(sp_input, default_value=None, validate_indices=True, name=None)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
-          {
-            "api": "tensorflow.sparse_to_dense",
-            "type": "deprecated",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "tensorflow.sparse.to_dense",
-            "from_version": null,
-            "source": "data/api_mapping_versions.json#id=105",
-            "replace_to": null,
-            "source_evidence": []
-          },
           {
             "api": "tensorflow.sparse_to_dense",
             "type": "removed",
@@ -7967,7 +7919,7 @@
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "c34a5c0cd95f67242d92132487948f83e9901232654c57231784f510e88e109c"
+    "input_digest": "f2446a0cde15381ea35764e94da795d3b4ca067f4d01dfe4c7acc335fc5e6e7d"
   },
   {
     "mapping_id": 106,
@@ -9442,7 +9394,7 @@
       "deprecated_api": "tensorflow.uniform_unit_scaling_initializer",
       "replacement_api": "tensorflow.initializers.variance_scaling"
     },
-    "deprecated_version": "1.13.1",
+    "deprecated_version": "1.4.0",
     "milestones": [
       {
         "version": "0.12.0",
@@ -9451,16 +9403,16 @@
           {
             "name": "tensorflow.uniform_unit_scaling_initializer",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.uniform_unit_scaling_initializer(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "absent",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -9483,22 +9435,33 @@
         "api_states": [
           {
             "name": "tensorflow.uniform_unit_scaling_initializer",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.uniform_unit_scaling_initializer(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
+          {
+            "api": "tensorflow.uniform_unit_scaling_initializer",
+            "type": "deprecated",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "tensorflow.initializers.variance_scaling",
+            "from_version": null,
+            "source": "data/api_mapping_versions.json#id=116",
+            "replace_to": null,
+            "source_evidence": []
+          },
           {
             "api": "tensorflow.initializers.variance_scaling",
             "type": "active",
@@ -9518,19 +9481,19 @@
         "api_states": [
           {
             "name": "tensorflow.uniform_unit_scaling_initializer",
-            "status": "active",
-            "call_syntax": null,
+            "status": "deprecated",
             "signatures": [
               "tensorflow.uniform_unit_scaling_initializer(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "active",
-            "call_syntax": null,
             "signatures": [
               "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='truncated_normal', seed=None, dtype=dtypes.float32)"
-            ]
+            ],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -9584,55 +9547,20 @@
         ]
       },
       {
-        "version": "1.13.1",
+        "version": "2.0.0",
         "compared_to_version": "1.10.0",
         "api_states": [
           {
             "name": "tensorflow.uniform_unit_scaling_initializer",
-            "status": "deprecated",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.uniform_unit_scaling_initializer(factor=1.0, seed=None, dtype=dtypes.float32)"
-            ]
-          },
-          {
-            "name": "tensorflow.initializers.variance_scaling",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.initializers.variance_scaling(scale=1.0, mode='fan_in', distribution='truncated_normal', seed=None, dtype=dtypes.float32)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "tensorflow.uniform_unit_scaling_initializer",
-            "type": "deprecated",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "tensorflow.initializers.variance_scaling",
-            "from_version": null,
-            "source": "data/api_mapping_versions.json#id=116",
-            "replace_to": null,
-            "source_evidence": []
-          }
-        ]
-      },
-      {
-        "version": "2.0.0",
-        "compared_to_version": "1.13.1",
-        "api_states": [
-          {
-            "name": "tensorflow.uniform_unit_scaling_initializer",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           },
           {
             "name": "tensorflow.initializers.variance_scaling",
             "status": "removed",
-            "call_syntax": null,
-            "signatures": []
+            "signatures": [],
+            "call_syntax": null
           }
         ],
         "changes": [
@@ -9662,6 +9590,6 @@
       }
     ],
     "model": "gpt-6-luna",
-    "input_digest": "8711555e6b4b82f02035421329adfeadf8e8b2c048509ac039f7e098a88579da"
+    "input_digest": "51cedb2884de2407a296765b4e2843b759d8d8d6db8e4d30e622a1bc6c52d991"
   }
 ]

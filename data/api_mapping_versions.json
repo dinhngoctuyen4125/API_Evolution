@@ -417,7 +417,7 @@
     "library": "tensorflow",
     "deprecated_api": "tensorflow.Print",
     "replacement_api": "tensorflow.print",
-    "deprecated_version": "2.0.0"
+    "deprecated_version": "1.12.0"
   },
   {
     "id": 61,
@@ -487,7 +487,7 @@
     "library": "tensorflow",
     "deprecated_api": "tensorflow.compat.v1.initializers.uniform_unit_scaling",
     "replacement_api": "tensorflow.initializers.variance_scaling",
-    "deprecated_version": "2.0.0"
+    "deprecated_version": "1.11.0"
   },
   {
     "id": 71,
@@ -529,14 +529,14 @@
     "library": "tensorflow",
     "deprecated_api": "tensorflow.compat.v1.multinomial",
     "replacement_api": "tensorflow.random.categorical",
-    "deprecated_version": "2.0.0"
+    "deprecated_version": "1.13.1"
   },
   {
     "id": 77,
     "library": "tensorflow",
     "deprecated_api": "tensorflow.compat.v1.random.multinomial",
     "replacement_api": "tensorflow.random.categorical",
-    "deprecated_version": "2.0.0"
+    "deprecated_version": "1.13.1"
   },
   {
     "id": 78,
@@ -634,7 +634,7 @@
     "library": "tensorflow",
     "deprecated_api": "tensorflow.compat.v1.uniform_unit_scaling_initializer",
     "replacement_api": "tensorflow.initializers.variance_scaling",
-    "deprecated_version": "2.0.0"
+    "deprecated_version": "1.11.0"
   },
   {
     "id": 92,
@@ -669,7 +669,7 @@
     "library": "tensorflow",
     "deprecated_api": "tensorflow.initializers.uniform_unit_scaling",
     "replacement_api": "tensorflow.initializers.variance_scaling",
-    "deprecated_version": "2.0.0"
+    "deprecated_version": "1.4.0"
   },
   {
     "id": 97,
@@ -732,7 +732,7 @@
     "library": "tensorflow",
     "deprecated_api": "tensorflow.sparse_to_dense",
     "replacement_api": "tensorflow.sparse.to_dense",
-    "deprecated_version": "2.0.0"
+    "deprecated_version": "1.12.0"
   },
   {
     "id": 106,
@@ -809,7 +809,7 @@
     "library": "tensorflow",
     "deprecated_api": "tensorflow.uniform_unit_scaling_initializer",
     "replacement_api": "tensorflow.initializers.variance_scaling",
-    "deprecated_version": "1.13.1"
+    "deprecated_version": "1.4.0"
   },
   {
     "id": 117,

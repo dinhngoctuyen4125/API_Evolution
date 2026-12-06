@@ -14,6 +14,10 @@ Quy tắc (không gọi LLM, chạy lại nhiều lần cho cùng kết quả):
 - `introduced` đổi tên thành `active`. Mọi API có mặt ở milestone đầu tiên đều có một event `active`.
 - Milestone không còn event nào bị bỏ; `compared_to_version` tính lại theo milestone còn lại.
 
+Đây là "bước 6b": chạy sau bước 6 và sau mỗi lần ghép lại output bước 6. Quy tắc `Unpack[X]` hiện
+chỉ phát sinh ở transformers (ImageProcessor, 5.4.0); chưa xử lý ở bước 5 vì sẽ buộc chạy lại bước 5
+và 6 (có gọi LLM).
+
 Dùng:
     python clean_migration_evolution.py [--library numpy] [--output-dir DIR] [--dry-run]
 Mặc định ghi đè data/{library}/migration_evolution.json.
@@ -21,13 +25,13 @@ Mặc định ghi đè data/{library}/migration_evolution.json.
 import argparse
 import ast
 import collections
-import copy
 import functools
 import json
 import os
 import re
-import subprocess
 import sys
+
+from source_evolution_rules import git
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -58,10 +62,6 @@ USAGE_CHANGING_FLIPS = {
     # chain_matmul(*matrices) thật sự là varargs, không phải wrapper; 1.9.0 thêm out=None.
     ("torch.chain_matmul", "1.9.0"),
 }
-
-
-def usage_changing_flip(library, api, version):
-    return (api, version) in USAGE_CHANGING_FLIPS
 
 
 def parse_signature(sig):
@@ -112,24 +112,41 @@ def version_shas(library):
         return {r["version"]: r["commit_sha"] for r in json.load(f) if r["library"] == library}
 
 
-def git(library, *args):
-    done = subprocess.run(["git", "-C", os.path.join(ROOT, "cache", library, "source"), *args],
-                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+def source_git(library, *args):
+    """stdout của `git <args>` trong cache/{library}/source, None nếu git lỗi."""
+    done = git(os.path.join(ROOT, "cache", library, "source"), *args, check=False)
     return done.stdout if done.returncode == 0 else None
+
+
+@functools.lru_cache(maxsize=None)
+def class_in_file(library, sha, path, name):
+    """Nút ClassDef của `name` trong file `path` tại commit, None nếu không có hoặc không parse được."""
+    try:
+        tree = ast.parse(source_git(library, "show", sha + ":" + path) or "")
+    except SyntaxError:
+        return None
+    return next((n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == name), None)
+
+
+@functools.lru_cache(maxsize=None)
+def top_level_files_defining(library, sha, name):
+    """File cấp trên cùng của package khai báo `class name(` (chỉ transformers)."""
+    if library != "transformers":
+        return ()
+    found = source_git(library, "grep", "-l", "-E", r"^class " + re.escape(name) + r"\(", sha, "--",
+                       ":(glob)src/transformers/*.py")
+    return tuple(line.split(":", 1)[1] for line in (found or "").splitlines())
 
 
 def class_node(library, sha, name, hint_path):
     """Nút ClassDef của `name`: thử file gợi ý trước, rồi các file cấp trên cùng của package."""
-    paths = [hint_path] if hint_path else []
-    found = git(library, "grep", "-l", "-E", r"^class " + re.escape(name) + r"\(", sha, "--",
-                ":(glob)src/transformers/*.py") if library == "transformers" else None
-    paths += [line.split(":", 1)[1] for line in (found or "").splitlines()]
-    for path in paths:
-        text = git(library, "show", sha + ":" + path)
-        try:
-            return next(n for n in ast.parse(text or "").body if isinstance(n, ast.ClassDef) and n.name == name), path
-        except (SyntaxError, StopIteration, TypeError):
-            continue
+    node = class_in_file(library, sha, hint_path, name) if hint_path else None
+    if node is not None:
+        return node, hint_path
+    for path in top_level_files_defining(library, sha, name):
+        node = class_in_file(library, sha, path, name)
+        if node is not None:
+            return node, path
     return None, None
 
 
@@ -171,7 +188,7 @@ def positional_to_keyword_only(library, version, previous_state, state, hint_pat
     return old
 
 
-def effective_states(milestones, apis, library):
+def effective_states(milestones, apis, stats):
     """Chữ ký che được thay bằng chữ ký thật gần nhất (trước, nếu không có thì sau).
 
     Chỉ thay khi API có mặt liên tục (active/deprecated) từ milestone có chữ ký thật đến milestone
@@ -179,8 +196,7 @@ def effective_states(milestones, apis, library):
     (ví dụ tf.print(*inputs, **kwargs)), không phải wrapper, nên giữ nguyên. Cũng giữ nguyên
     khi chỗ đổi dạng vào hoặc ra khỏi đoạn che là thay đổi cách dùng thật (USAGE_CHANGING_FLIPS).
     """
-    result = [copy.deepcopy(m["api_states"]) for m in milestones]
-    replaced = []
+    result = [m["api_states"] for m in milestones]
     for api in apis:
         seq = [state_of(m, api) for m in milestones]
         opaque = [is_opaque(s) for s in seq]
@@ -202,26 +218,24 @@ def effective_states(milestones, apis, library):
                 end += 1
             entry = milestones[start]["version"] if start > 0 and opaque[start - 1] is False else None
             exit_ = milestones[end + 1]["version"] if end + 1 < len(opaque) and opaque[end + 1] is False else None
-            if any(v and usage_changing_flip(library, api, v) for v in (entry, exit_)):
+            if any(v and (api, v) in USAGE_CHANGING_FLIPS for v in (entry, exit_)):
+                stats["usage_changing_flips_kept"] += 1
                 continue
-            for out in result[i]:
-                if out["name"] == api:
-                    out["signatures"] = list(seq[j].get("signatures") or [])
-                    out["call_syntax"] = seq[j].get("call_syntax")
-            replaced.append((api, milestones[i]["version"]))
-    return result, replaced
+            result[i] = [dict(out, signatures=list(seq[j].get("signatures") or []), call_syntax=seq[j].get("call_syntax"))
+                         if out["name"] == api else out for out in result[i]]
+            stats["opaque_states_replaced"] += 1
+    return result
 
 
 def clean_mapping(mapping, stats):
     milestones = mapping["milestones"]
     apis = [mapping["seed"]["deprecated_api"], mapping["seed"]["replacement_api"]]
-    states, replaced = effective_states(milestones, apis, mapping["library"])
-    stats["opaque_states_replaced"] += len(replaced)
+    states = effective_states(milestones, apis, stats)
     kept = []
     previous = None
-    merged, emitted = {}, set()
     for index, milestone in enumerate(milestones):
         changes = []
+        merged = {}  # api -> tham số cũ (hoặc None) của event positional_to_keyword_only đã tính ở milestone này
         for change in milestone["changes"]:
             kind = change["type"]
             if kind in DROP_TYPES:
@@ -231,29 +245,26 @@ def clean_mapping(mapping, stats):
                 raise ValueError(f"loại event chưa phân loại: {kind} (mapping {mapping['mapping_id']})")
             if kind in COLLAPSE_TYPES:
                 api = change["api"]
-                before = is_opaque(state_of(previous, api))
-                after = is_opaque(state_of(milestone, api))
+                before_state, state = state_of(previous, api), state_of(milestone, api)
+                before, after = is_opaque(before_state), is_opaque(state)
                 if before is not None and after is not None and before != after:
-                    if typed_kwargs_name(state_of(milestone, api)):
-                        key = (milestone["version"], api)
-                        if key not in merged:
-                            merged[key] = positional_to_keyword_only(
-                                mapping["library"], milestone["version"], state_of(previous, api),
-                                state_of(milestone, api),
+                    if typed_kwargs_name(state):
+                        if api not in merged:
+                            merged[api] = positional_to_keyword_only(
+                                mapping["library"], milestone["version"], before_state, state,
                                 next((e["path"] for e in change["source_evidence"] if e.get("path")), None))
-                        if merged[key]:
-                            if key not in emitted:
-                                emitted.add(key)
+                            if merged[api]:
                                 changes.append({
                                     "api": api, "type": "positional_to_keyword_only", "parameter": None,
-                                    "old_value": json.dumps(merged[key]),
-                                    "new_value": "**kwargs: Unpack[%s]" % typed_kwargs_name(state_of(milestone, api)),
+                                    "old_value": json.dumps(merged[api]),
+                                    "new_value": "**kwargs: Unpack[%s]" % typed_kwargs_name(state),
                                     "from_version": change["from_version"], "source": None, "replace_to": None,
                                     "source_evidence": change["source_evidence"]})
                                 stats["merged_positional_to_keyword_only"] += 1
+                        if merged[api]:
                             stats["dropped_collapse"] += 1
                             continue
-                    elif not usage_changing_flip(mapping["library"], api, milestone["version"]):
+                    elif (api, milestone["version"]) not in USAGE_CHANGING_FLIPS:
                         stats["dropped_collapse"] += 1
                         continue
             change = dict(change)
@@ -283,13 +294,12 @@ def clean_mapping(mapping, stats):
         previous = milestone
         if changes:
             kept.append({"version": milestone["version"], "api_states": states[index], "changes": changes})
-    cleaned = copy.deepcopy(mapping)
-    cleaned["milestones"] = [
+    cleaned = {**mapping, "milestones": [
         {"version": k["version"],
          "compared_to_version": kept[i - 1]["version"] if i else None,
          "api_states": k["api_states"], "changes": k["changes"]}
         for i, k in enumerate(kept)
-    ]
+    ]}
     stats["milestones_before"] += len(milestones)
     stats["milestones_after"] += len(kept)
     stats["events_after"] += sum(len(k["changes"]) for k in kept)
@@ -310,7 +320,8 @@ def main():
     total = collections.Counter()
     for library in [args.library] if args.library else LIBRARIES:
         path = os.path.join("data", library, "migration_evolution.json")
-        raw = open(path, "rb").read()
+        with open(path, "rb") as f:
+            raw = f.read()
         data = json.loads(raw.decode("utf-8"))
         stats = collections.Counter()
         cleaned = [clean_mapping(m, stats) for m in data]
@@ -318,7 +329,7 @@ def main():
         total.update(stats)
         if args.dry_run:
             continue
-        target = path if not args.output_dir else os.path.join(args.output_dir, library, "migration_evolution.json")
+        target = os.path.join(args.output_dir, library, "migration_evolution.json") if args.output_dir else path
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "wb") as f:
             f.write(dump(cleaned, b"\r\n" in raw))
