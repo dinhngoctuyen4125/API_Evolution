@@ -158,77 +158,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.13.0",
-        "api_states": [
-          {
-            "name": "transformers.BeitFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.BeitFeatureExtractor(do_resize=True, size=256, resample=PILImageResampling.BICUBIC, do_center_crop=True, crop_size=224, do_normalize=True, image_mean=None, image_std=None, reduce_labels=False, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.BeitImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.BeitFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BICUBIC",
-            "new_value": "PILImageResampling.BICUBIC",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/beit/feature_extraction_beit.py",
-                "line_start": 39,
-                "line_end": 268
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3626,
-                "line_end": 3626
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/beit/feature_extraction_beit.py",
-                "line_start": 41,
-                "line_end": 271
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3679,
-                "line_end": 3679
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.13.0",
         "api_states": [
           {
             "name": "transformers.BeitFeatureExtractor",
@@ -1356,60 +1287,6 @@
           {
             "api": "transformers.ConditionalDetrFeatureExtractor",
             "type": "default_changed",
-            "parameter": "format",
-            "old_value": "'coco_detection'",
-            "new_value": "AnnotionFormat.COCO_DETECTION",
-            "from_version": "4.24.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/conditional_detr/feature_extraction_conditional_detr.py",
-                "line_start": 258,
-                "line_end": 1152
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3681,
-                "line_end": 3681
-              },
-              {
-                "type": "source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/conditional_detr/feature_extraction_conditional_detr.py",
-                "line_start": 23,
-                "line_end": 23
-              },
-              {
-                "type": "public_binding",
-                "version": "4.25.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3903,
-                "line_end": 3903
-              },
-              {
-                "type": "signature_source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/conditional_detr/image_processing_conditional_detr.py",
-                "line_start": 776,
-                "line_end": 789
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.24.0",
-                "to_version": "4.25.1",
-                "from_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31",
-                "to_commit_sha": "31d452c68b34c2567b62924ee0df40a83cbc52d5"
-              }
-            ]
-          },
-          {
-            "api": "transformers.ConditionalDetrFeatureExtractor",
-            "type": "default_changed",
             "parameter": "size",
             "old_value": "800",
             "new_value": "None",
@@ -1653,79 +1530,8 @@
         ]
       },
       {
-        "version": "4.37.0",
-        "compared_to_version": "4.32.0",
-        "api_states": [
-          {
-            "name": "transformers.ConditionalDetrFeatureExtractor",
-            "status": "deprecated",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.ConditionalDetrFeatureExtractor(*args, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.ConditionalDetrImageProcessor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.ConditionalDetrImageProcessor(format: Union[str, AnnotationFormat]=AnnotationFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.ConditionalDetrImageProcessor",
-            "type": "default_changed",
-            "parameter": "format",
-            "old_value": "AnnotionFormat.COCO_DETECTION",
-            "new_value": "AnnotationFormat.COCO_DETECTION",
-            "from_version": "4.36.2",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.36.2",
-                "path": "src/transformers/models/conditional_detr/image_processing_conditional_detr.py",
-                "line_start": 765,
-                "line_end": 1675
-              },
-              {
-                "type": "public_binding",
-                "version": "4.36.2",
-                "path": "src/transformers/__init__.py",
-                "line_start": 5872,
-                "line_end": 5875
-              },
-              {
-                "type": "source",
-                "version": "4.37.0",
-                "path": "src/transformers/models/conditional_detr/image_processing_conditional_detr.py",
-                "line_start": 758,
-                "line_end": 1653
-              },
-              {
-                "type": "public_binding",
-                "version": "4.37.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 5970,
-                "line_end": 5973
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.36.2",
-                "to_version": "4.37.0",
-                "from_commit_sha": "a7cab3c283312b8d4de5df3bbe719971e24f4281",
-                "to_commit_sha": "8e3e145b427196e014f37aa42ba890b9bc94275e"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.38.0",
-        "compared_to_version": "4.37.0",
+        "compared_to_version": "4.32.0",
         "api_states": [
           {
             "name": "transformers.ConditionalDetrFeatureExtractor",
@@ -2419,77 +2225,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.17.0",
-        "api_states": [
-          {
-            "name": "transformers.ConvNextFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.ConvNextFeatureExtractor(do_resize=True, size=224, resample=PILImageResampling.BICUBIC, crop_pct=None, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.ConvNextImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.ConvNextFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BICUBIC",
-            "new_value": "PILImageResampling.BICUBIC",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/convnext/feature_extraction_convnext.py",
-                "line_start": 36,
-                "line_end": 167
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3629,
-                "line_end": 3629
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/convnext/feature_extraction_convnext.py",
-                "line_start": 38,
-                "line_end": 170
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3682,
-                "line_end": 3682
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.17.0",
         "api_states": [
           {
             "name": "transformers.ConvNextFeatureExtractor",
@@ -3225,77 +2962,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.18.0",
-        "api_states": [
-          {
-            "name": "transformers.DPTFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.DPTFeatureExtractor(do_resize=True, size=384, keep_aspect_ratio=False, ensure_multiple_of=1, resample=PILImageResampling.BILINEAR, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.DPTImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.DPTFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/dpt/feature_extraction_dpt.py",
-                "line_start": 39,
-                "line_end": 245
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3634,
-                "line_end": 3634
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/dpt/feature_extraction_dpt.py",
-                "line_start": 41,
-                "line_end": 248
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3687,
-                "line_end": 3687
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.18.0",
         "api_states": [
           {
             "name": "transformers.DPTFeatureExtractor",
@@ -4716,60 +4384,6 @@
           {
             "api": "transformers.DeformableDetrFeatureExtractor",
             "type": "default_changed",
-            "parameter": "format",
-            "old_value": "'coco_detection'",
-            "new_value": "AnnotionFormat.COCO_DETECTION",
-            "from_version": "4.24.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/deformable_detr/feature_extraction_deformable_detr.py",
-                "line_start": 122,
-                "line_end": 790
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3683,
-                "line_end": 3683
-              },
-              {
-                "type": "source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/deformable_detr/feature_extraction_deformable_detr.py",
-                "line_start": 23,
-                "line_end": 23
-              },
-              {
-                "type": "public_binding",
-                "version": "4.25.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3905,
-                "line_end": 3905
-              },
-              {
-                "type": "signature_source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/deformable_detr/image_processing_deformable_detr.py",
-                "line_start": 774,
-                "line_end": 787
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.24.0",
-                "to_version": "4.25.1",
-                "from_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31",
-                "to_commit_sha": "31d452c68b34c2567b62924ee0df40a83cbc52d5"
-              }
-            ]
-          },
-          {
-            "api": "transformers.DeformableDetrFeatureExtractor",
-            "type": "default_changed",
             "parameter": "size",
             "old_value": "800",
             "new_value": "None",
@@ -4966,79 +4580,8 @@
         ]
       },
       {
-        "version": "4.37.0",
-        "compared_to_version": "4.32.0",
-        "api_states": [
-          {
-            "name": "transformers.DeformableDetrFeatureExtractor",
-            "status": "deprecated",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.DeformableDetrFeatureExtractor(*args, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.DeformableDetrImageProcessor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.DeformableDetrImageProcessor(format: Union[str, AnnotationFormat]=AnnotationFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.DeformableDetrImageProcessor",
-            "type": "default_changed",
-            "parameter": "format",
-            "old_value": "AnnotionFormat.COCO_DETECTION",
-            "new_value": "AnnotationFormat.COCO_DETECTION",
-            "from_version": "4.36.2",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.36.2",
-                "path": "src/transformers/models/deformable_detr/image_processing_deformable_detr.py",
-                "line_start": 764,
-                "line_end": 1452
-              },
-              {
-                "type": "public_binding",
-                "version": "4.36.2",
-                "path": "src/transformers/__init__.py",
-                "line_start": 5877,
-                "line_end": 5880
-              },
-              {
-                "type": "source",
-                "version": "4.37.0",
-                "path": "src/transformers/models/deformable_detr/image_processing_deformable_detr.py",
-                "line_start": 756,
-                "line_end": 1429
-              },
-              {
-                "type": "public_binding",
-                "version": "4.37.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 5975,
-                "line_end": 5978
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.36.2",
-                "to_version": "4.37.0",
-                "from_commit_sha": "a7cab3c283312b8d4de5df3bbe719971e24f4281",
-                "to_commit_sha": "8e3e145b427196e014f37aa42ba890b9bc94275e"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.38.0",
-        "compared_to_version": "4.37.0",
+        "compared_to_version": "4.32.0",
         "api_states": [
           {
             "name": "transformers.DeformableDetrFeatureExtractor",
@@ -6310,60 +5853,6 @@
           {
             "api": "transformers.DetrFeatureExtractor",
             "type": "default_changed",
-            "parameter": "format",
-            "old_value": "'coco_detection'",
-            "new_value": "AnnotionFormat.COCO_DETECTION",
-            "from_version": "4.24.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/detr/feature_extraction_detr.py",
-                "line_start": 271,
-                "line_end": 1386
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3685,
-                "line_end": 3685
-              },
-              {
-                "type": "source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/detr/feature_extraction_detr.py",
-                "line_start": 22,
-                "line_end": 22
-              },
-              {
-                "type": "public_binding",
-                "version": "4.25.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3907,
-                "line_end": 3907
-              },
-              {
-                "type": "signature_source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/detr/image_processing_detr.py",
-                "line_start": 755,
-                "line_end": 768
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.24.0",
-                "to_version": "4.25.1",
-                "from_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31",
-                "to_commit_sha": "31d452c68b34c2567b62924ee0df40a83cbc52d5"
-              }
-            ]
-          },
-          {
-            "api": "transformers.DetrFeatureExtractor",
-            "type": "default_changed",
             "parameter": "size",
             "old_value": "800",
             "new_value": "None",
@@ -6489,79 +5978,8 @@
         ]
       },
       {
-        "version": "4.37.0",
-        "compared_to_version": "4.32.0",
-        "api_states": [
-          {
-            "name": "transformers.DetrFeatureExtractor",
-            "status": "deprecated",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.DetrFeatureExtractor(*args, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.DetrImageProcessor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.DetrImageProcessor(format: Union[str, AnnotationFormat]=AnnotationFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.DetrImageProcessor",
-            "type": "default_changed",
-            "parameter": "format",
-            "old_value": "AnnotionFormat.COCO_DETECTION",
-            "new_value": "AnnotationFormat.COCO_DETECTION",
-            "from_version": "4.36.2",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.36.2",
-                "path": "src/transformers/models/detr/image_processing_detr.py",
-                "line_start": 749,
-                "line_end": 1865
-              },
-              {
-                "type": "public_binding",
-                "version": "4.36.2",
-                "path": "src/transformers/__init__.py",
-                "line_start": 5883,
-                "line_end": 5883
-              },
-              {
-                "type": "source",
-                "version": "4.37.0",
-                "path": "src/transformers/models/detr/image_processing_detr.py",
-                "line_start": 742,
-                "line_end": 1843
-              },
-              {
-                "type": "public_binding",
-                "version": "4.37.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 5981,
-                "line_end": 5981
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.36.2",
-                "to_version": "4.37.0",
-                "from_commit_sha": "a7cab3c283312b8d4de5df3bbe719971e24f4281",
-                "to_commit_sha": "8e3e145b427196e014f37aa42ba890b9bc94275e"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.38.0",
-        "compared_to_version": "4.37.0",
+        "compared_to_version": "4.32.0",
         "api_states": [
           {
             "name": "transformers.DetrFeatureExtractor",
@@ -7255,77 +6673,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.22.0",
-        "api_states": [
-          {
-            "name": "transformers.DonutFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.DonutFeatureExtractor(do_resize=True, size=[1920, 2560], resample=PILImageResampling.BILINEAR, do_thumbnail=True, do_align_long_axis=False, do_pad=True, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.DonutImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.DonutFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/donut/feature_extraction_donut.py",
-                "line_start": 36,
-                "line_end": 208
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3633,
-                "line_end": 3633
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/donut/feature_extraction_donut.py",
-                "line_start": 38,
-                "line_end": 211
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3686,
-                "line_end": 3686
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.22.0",
         "api_states": [
           {
             "name": "transformers.DonutFeatureExtractor",
@@ -7864,84 +7213,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.18.0",
-        "api_states": [
-          {
-            "name": "transformers.GLPNFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.GLPNFeatureExtractor(do_resize: bool=True, size_divisor: int=32, resample=PILImageResampling.BILINEAR, do_rescale: bool=True, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.GLPNImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.GLPNFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/glpn/feature_extraction_glpn.py",
-                "line_start": 30,
-                "line_end": 139
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3636,
-                "line_end": 3636
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/glpn/feature_extraction_glpn.py",
-                "line_start": 24,
-                "line_end": 24
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3689,
-                "line_end": 3689
-              },
-              {
-                "type": "signature_source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/glpn/image_processing_glpn.py",
-                "line_start": 54,
-                "line_end": 61
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.18.0",
         "api_states": [
           {
             "name": "transformers.GLPNFeatureExtractor",
@@ -8849,91 +8122,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.22.0",
-        "api_states": [
-          {
-            "name": "transformers.LayoutLMv2FeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.LayoutLMv2FeatureExtractor(do_resize=True, size=224, resample=PILImageResampling.BILINEAR, apply_ocr=True, ocr_lang=None, tesseract_config='', **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.LayoutLMv2ImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.LayoutLMv2FeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/layoutlmv2/feature_extraction_layoutlmv2.py",
-                "line_start": 82,
-                "line_end": 238
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 694,
-                "line_end": 694
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.23.1",
-                "path": "src/transformers/models/layoutlmv2/__init__.py",
-                "line_start": 50,
-                "line_end": 50
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/layoutlmv2/feature_extraction_layoutlmv2.py",
-                "line_start": 84,
-                "line_end": 241
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 699,
-                "line_end": 699
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.24.0",
-                "path": "src/transformers/models/layoutlmv2/__init__.py",
-                "line_start": 50,
-                "line_end": 50
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.22.0",
         "api_states": [
           {
             "name": "transformers.LayoutLMv2FeatureExtractor",
@@ -10033,53 +9223,6 @@
           }
         ],
         "changes": [
-          {
-            "api": "transformers.MaskFormerFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/maskformer/feature_extraction_maskformer.py",
-                "line_start": 185,
-                "line_end": 881
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3641,
-                "line_end": 3641
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/maskformer/feature_extraction_maskformer.py",
-                "line_start": 193,
-                "line_end": 898
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3694,
-                "line_end": 3694
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          },
           {
             "api": "transformers.MaskFormerFeatureExtractor",
             "type": "parameter_added",
@@ -11931,91 +11074,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.21.0",
-        "api_states": [
-          {
-            "name": "transformers.MobileViTFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.MobileViTFeatureExtractor(do_resize=True, size=288, resample=PILImageResampling.BILINEAR, do_center_crop=True, crop_size=256, do_flip_channel_order=True, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.MobileViTImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.MobileViTFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/mobilevit/feature_extraction_mobilevit.py",
-                "line_start": 33,
-                "line_end": 199
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 698,
-                "line_end": 698
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.23.1",
-                "path": "src/transformers/models/mobilevit/__init__.py",
-                "line_start": 39,
-                "line_end": 39
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/mobilevit/feature_extraction_mobilevit.py",
-                "line_start": 35,
-                "line_end": 202
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 703,
-                "line_end": 703
-              },
-              {
-                "type": "lazy_import_structure",
-                "version": "4.24.0",
-                "path": "src/transformers/models/mobilevit/__init__.py",
-                "line_start": 39,
-                "line_end": 39
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.21.0",
         "api_states": [
           {
             "name": "transformers.MobileViTFeatureExtractor",
@@ -12331,53 +11391,6 @@
             "parameter": "input_data_format",
             "old_value": null,
             "new_value": "None",
-            "from_version": "4.31.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.31.0",
-                "path": "src/transformers/models/mobilevit/image_processing_mobilevit.py",
-                "line_start": 51,
-                "line_end": 343
-              },
-              {
-                "type": "public_binding",
-                "version": "4.31.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 4823,
-                "line_end": 4823
-              },
-              {
-                "type": "source",
-                "version": "4.32.0",
-                "path": "src/transformers/models/mobilevit/image_processing_mobilevit.py",
-                "line_start": 50,
-                "line_end": 337
-              },
-              {
-                "type": "public_binding",
-                "version": "4.32.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 4901,
-                "line_end": 4901
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.31.0",
-                "to_version": "4.32.0",
-                "from_commit_sha": "e42587f596181396e1c4b63660abf0c736b10dae",
-                "to_commit_sha": "41aef33758ae166291d72bc381477f2db84159cf"
-              }
-            ]
-          },
-          {
-            "api": "transformers.MobileViTImageProcessor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "PIL.Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
             "from_version": "4.31.0",
             "source": null,
             "replace_to": null,
@@ -13503,77 +12516,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.22.0",
-        "api_states": [
-          {
-            "name": "transformers.OwlViTFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.OwlViTFeatureExtractor(do_resize=True, size=(768, 768), resample=PILImageResampling.BICUBIC, crop_size=768, do_center_crop=False, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.OwlViTImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.OwlViTFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BICUBIC",
-            "new_value": "PILImageResampling.BICUBIC",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/owlvit/feature_extraction_owlvit.py",
-                "line_start": 43,
-                "line_end": 219
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3643,
-                "line_end": 3643
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/owlvit/feature_extraction_owlvit.py",
-                "line_start": 45,
-                "line_end": 222
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3696,
-                "line_end": 3696
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.22.0",
         "api_states": [
           {
             "name": "transformers.OwlViTFeatureExtractor",
@@ -14338,77 +13282,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.13.0",
-        "api_states": [
-          {
-            "name": "transformers.PerceiverFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.PerceiverFeatureExtractor(do_center_crop=True, crop_size=256, do_resize=True, size=224, resample=PILImageResampling.BICUBIC, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.PerceiverImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.PerceiverFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BICUBIC",
-            "new_value": "PILImageResampling.BICUBIC",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/perceiver/feature_extraction_perceiver.py",
-                "line_start": 36,
-                "line_end": 189
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3644,
-                "line_end": 3644
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/perceiver/feature_extraction_perceiver.py",
-                "line_start": 38,
-                "line_end": 192
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3697,
-                "line_end": 3697
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.13.0",
         "api_states": [
           {
             "name": "transformers.PerceiverFeatureExtractor",
@@ -14736,53 +13611,6 @@
                 "to_commit_sha": "41aef33758ae166291d72bc381477f2db84159cf"
               }
             ]
-          },
-          {
-            "api": "transformers.PerceiverImageProcessor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "PIL.Image.BICUBIC",
-            "new_value": "PILImageResampling.BICUBIC",
-            "from_version": "4.31.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.31.0",
-                "path": "src/transformers/models/perceiver/image_processing_perceiver.py",
-                "line_start": 44,
-                "line_end": 327
-              },
-              {
-                "type": "public_binding",
-                "version": "4.31.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 4826,
-                "line_end": 4826
-              },
-              {
-                "type": "source",
-                "version": "4.32.0",
-                "path": "src/transformers/models/perceiver/image_processing_perceiver.py",
-                "line_start": 45,
-                "line_end": 339
-              },
-              {
-                "type": "public_binding",
-                "version": "4.32.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 4904,
-                "line_end": 4904
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.31.0",
-                "to_version": "4.32.0",
-                "from_commit_sha": "e42587f596181396e1c4b63660abf0c736b10dae",
-                "to_commit_sha": "41aef33758ae166291d72bc381477f2db84159cf"
-              }
-            ]
           }
         ]
       },
@@ -15048,77 +13876,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.17.0",
-        "api_states": [
-          {
-            "name": "transformers.PoolFormerFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.PoolFormerFeatureExtractor(do_resize_and_center_crop=True, size=224, resample=PILImageResampling.BICUBIC, crop_pct=0.9, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.PoolFormerImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.PoolFormerFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BICUBIC",
-            "new_value": "PILImageResampling.BICUBIC",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/poolformer/feature_extraction_poolformer.py",
-                "line_start": 37,
-                "line_end": 171
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3645,
-                "line_end": 3645
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/poolformer/feature_extraction_poolformer.py",
-                "line_start": 39,
-                "line_end": 174
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3698,
-                "line_end": 3698
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.17.0",
         "api_states": [
           {
             "name": "transformers.PoolFormerFeatureExtractor",
@@ -16933,77 +15692,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.13.0",
-        "api_states": [
-          {
-            "name": "transformers.SegformerFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.SegformerFeatureExtractor(do_resize=True, size=512, resample=PILImageResampling.BILINEAR, do_normalize=True, image_mean=None, image_std=None, reduce_labels=False, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.SegformerImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.SegformerFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/segformer/feature_extraction_segformer.py",
-                "line_start": 39,
-                "line_end": 258
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3646,
-                "line_end": 3646
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/segformer/feature_extraction_segformer.py",
-                "line_start": 41,
-                "line_end": 261
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3699,
-                "line_end": 3699
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.13.0",
         "api_states": [
           {
             "name": "transformers.SegformerFeatureExtractor",
@@ -18504,77 +17194,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.6.0",
-        "api_states": [
-          {
-            "name": "transformers.ViTFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.ViTFeatureExtractor(do_resize=True, size=224, resample=PILImageResampling.BILINEAR, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.ViTImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.ViTFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/vit/feature_extraction_vit.py",
-                "line_start": 36,
-                "line_end": 149
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3649,
-                "line_end": 3649
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/vit/feature_extraction_vit.py",
-                "line_start": 38,
-                "line_end": 152
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3702,
-                "line_end": 3702
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.6.0",
         "api_states": [
           {
             "name": "transformers.ViTFeatureExtractor",
@@ -19184,77 +17805,8 @@
         ]
       },
       {
-        "version": "4.24.0",
-        "compared_to_version": "4.22.0",
-        "api_states": [
-          {
-            "name": "transformers.VideoMAEFeatureExtractor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.VideoMAEFeatureExtractor(do_resize=True, size=224, resample=PILImageResampling.BILINEAR, do_center_crop=True, do_normalize=True, image_mean=None, image_std=None, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.VideoMAEImageProcessor",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.VideoMAEFeatureExtractor",
-            "type": "default_changed",
-            "parameter": "resample",
-            "old_value": "Image.BILINEAR",
-            "new_value": "PILImageResampling.BILINEAR",
-            "from_version": "4.23.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.23.1",
-                "path": "src/transformers/models/videomae/feature_extraction_videomae.py",
-                "line_start": 30,
-                "line_end": 169
-              },
-              {
-                "type": "public_binding",
-                "version": "4.23.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3647,
-                "line_end": 3647
-              },
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/videomae/feature_extraction_videomae.py",
-                "line_start": 32,
-                "line_end": 172
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3700,
-                "line_end": 3700
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.23.1",
-                "to_version": "4.24.0",
-                "from_commit_sha": "bd469c40659ce76c81f69c7726759d249b4aef49",
-                "to_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.25.1",
-        "compared_to_version": "4.24.0",
+        "compared_to_version": "4.22.0",
         "api_states": [
           {
             "name": "transformers.VideoMAEFeatureExtractor",
@@ -20443,60 +18995,6 @@
           {
             "api": "transformers.YolosFeatureExtractor",
             "type": "default_changed",
-            "parameter": "format",
-            "old_value": "'coco_detection'",
-            "new_value": "AnnotionFormat.COCO_DETECTION",
-            "from_version": "4.24.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.24.0",
-                "path": "src/transformers/models/yolos/feature_extraction_yolos.py",
-                "line_start": 122,
-                "line_end": 755
-              },
-              {
-                "type": "public_binding",
-                "version": "4.24.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3703,
-                "line_end": 3703
-              },
-              {
-                "type": "source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/yolos/feature_extraction_yolos.py",
-                "line_start": 24,
-                "line_end": 24
-              },
-              {
-                "type": "public_binding",
-                "version": "4.25.1",
-                "path": "src/transformers/__init__.py",
-                "line_start": 3927,
-                "line_end": 3927
-              },
-              {
-                "type": "signature_source",
-                "version": "4.25.1",
-                "path": "src/transformers/models/yolos/image_processing_yolos.py",
-                "line_start": 686,
-                "line_end": 699
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.24.0",
-                "to_version": "4.25.1",
-                "from_commit_sha": "94b3f544a1f5e04b78d87a2ae32a7ac252e22e31",
-                "to_commit_sha": "31d452c68b34c2567b62924ee0df40a83cbc52d5"
-              }
-            ]
-          },
-          {
-            "api": "transformers.YolosFeatureExtractor",
-            "type": "default_changed",
             "parameter": "size",
             "old_value": "800",
             "new_value": "None",
@@ -20716,79 +19214,8 @@
         ]
       },
       {
-        "version": "4.37.0",
-        "compared_to_version": "4.32.0",
-        "api_states": [
-          {
-            "name": "transformers.YolosFeatureExtractor",
-            "status": "deprecated",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.YolosFeatureExtractor(*args, **kwargs)"
-            ]
-          },
-          {
-            "name": "transformers.YolosImageProcessor",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "transformers.YolosImageProcessor(format: Union[str, AnnotationFormat]=AnnotationFormat.COCO_DETECTION, do_resize: bool=True, size: Dict[str, int]=None, resample: PILImageResampling=PILImageResampling.BILINEAR, do_rescale: bool=True, rescale_factor: Union[int, float]=1 / 255, do_normalize: bool=True, image_mean: Union[float, List[float]]=None, image_std: Union[float, List[float]]=None, do_pad: bool=True, **kwargs)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "transformers.YolosImageProcessor",
-            "type": "default_changed",
-            "parameter": "format",
-            "old_value": "AnnotionFormat.COCO_DETECTION",
-            "new_value": "AnnotationFormat.COCO_DETECTION",
-            "from_version": "4.36.2",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "4.36.2",
-                "path": "src/transformers/models/yolos/image_processing_yolos.py",
-                "line_start": 676,
-                "line_end": 1348
-              },
-              {
-                "type": "public_binding",
-                "version": "4.36.2",
-                "path": "src/transformers/__init__.py",
-                "line_start": 5942,
-                "line_end": 5942
-              },
-              {
-                "type": "source",
-                "version": "4.37.0",
-                "path": "src/transformers/models/yolos/image_processing_yolos.py",
-                "line_start": 668,
-                "line_end": 1325
-              },
-              {
-                "type": "public_binding",
-                "version": "4.37.0",
-                "path": "src/transformers/__init__.py",
-                "line_start": 6041,
-                "line_end": 6041
-              },
-              {
-                "type": "git_diff",
-                "from_version": "4.36.2",
-                "to_version": "4.37.0",
-                "from_commit_sha": "a7cab3c283312b8d4de5df3bbe719971e24f4281",
-                "to_commit_sha": "8e3e145b427196e014f37aa42ba890b9bc94275e"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "4.38.0",
-        "compared_to_version": "4.37.0",
+        "compared_to_version": "4.32.0",
         "api_states": [
           {
             "name": "transformers.YolosFeatureExtractor",

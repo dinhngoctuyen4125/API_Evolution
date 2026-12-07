@@ -5560,53 +5560,6 @@
             "source": "data/tensorflow/api_source_tracks.json",
             "replace_to": null,
             "source_evidence": []
-          },
-          {
-            "api": "tensorflow.distribute.experimental.MultiWorkerMirroredStrategy",
-            "type": "default_changed",
-            "parameter": "communication",
-            "old_value": "cross_device_ops_lib.CollectiveCommunication.AUTO",
-            "new_value": "collective_util.CommunicationImplementation.AUTO",
-            "from_version": "2.3.4",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "2.3.4",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 49,
-                "line_end": 151
-              },
-              {
-                "type": "tf_export_decorator",
-                "version": "2.3.4",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 48,
-                "line_end": 48
-              },
-              {
-                "type": "source",
-                "version": "2.4.0",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 229,
-                "line_end": 264
-              },
-              {
-                "type": "tf_export_decorator",
-                "version": "2.4.0",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 228,
-                "line_end": 228
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.3.4",
-                "to_version": "2.4.0",
-                "from_commit_sha": "7462dcaae1e8cfe1dfd0c62dd6083f9749a9d827",
-                "to_commit_sha": "582c8d236cb079023657287c318ff26adb239002"
-              }
-            ]
           }
         ]
       }

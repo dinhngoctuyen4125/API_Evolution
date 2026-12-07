@@ -11,6 +11,10 @@ Quy tắc (không gọi LLM, chạy lại nhiều lần cho cùng kết quả):
 - `__init__` đổi sang `**kwargs: Unpack[X]` (không phải wrapper): nếu mọi tham số cũ đều là khóa của
   TypedDict X (đọc từ source Git của version đó) thì gộp các event parameter_removed/added... của
   API đó ở milestone ấy thành 1 event `positional_to_keyword_only`; nếu không thì giữ event gốc.
+- Bỏ `default_changed` không đổi hành vi khi không truyền tham số: cùng giá trị khác cách viết
+  (1/1.0, 0/False, alias trong DEFAULT_ALIASES) hoặc default mới là sentinel (SENTINEL_DEFAULTS).
+- Bỏ chữ ký stub `@overload` (default `...`) khỏi `api_states`; nếu chỉ có stub thì lấy chữ ký milestone
+  trước cùng tên tham số và bỏ event chữ ký của API đó ở milestone ấy (pandas Styler.to_html 1.5.0/2.0.0).
 - `introduced` đổi tên thành `active`. Mọi API có mặt ở milestone đầu tiên đều có một event `active`.
 - Milestone không còn event nào bị bỏ; `compared_to_version` tính lại theo milestone còn lại.
 
@@ -62,6 +66,71 @@ USAGE_CHANGING_FLIPS = {
     # chain_matmul(*matrices) thật sự là varargs, không phải wrapper; 1.9.0 thêm out=None.
     ("torch.chain_matmul", "1.9.0"),
 }
+
+# Default kiểu "không truyền" (sentinel): hành vi khi không truyền tham số giữ nguyên, thường chỉ để
+# cảnh báo khi người dùng truyền tham số sắp bỏ. Ví dụ numpy keepdims=np._NoValue (1.11.2), pandas
+# downcast=lib.no_default (2.1.0), scipy even=_NoValue (1.12.0), sklearn verbose="deprecated" (1.1.0),
+# seaborn ci="deprecated" (0.12.0) / ci=deprecated (0.13.0).
+SENTINEL_DEFAULTS = {"np._NoValue", "_NoValue", "lib.no_default", "'deprecated'", '"deprecated"', "deprecated"}
+# Cùng một giá trị, chỉ khác cách viết (đã đọc source từng chỗ) -> dạng chuẩn.
+DEFAULT_ALIASES = {
+    # transformers image_utils: PILImageResampling = PIL.Image.Resampling (hoặc PIL.Image).
+    **{f"{prefix}.{name}": f"PIL.Image.{name}" for prefix in ("Image", "PILImageResampling")
+       for name in ("NEAREST", "BILINEAR", "BICUBIC", "LANCZOS", "BOX", "HAMMING")},
+    # transformers: ExplicitEnum(str, Enum), AnnotionFormat.X = AnnotationFormat.X.value = "coco_detection".
+    "AnnotionFormat.COCO_DETECTION": "'coco_detection'", "AnnotationFormat.COCO_DETECTION": "'coco_detection'",
+    # tensorflow cross_device_ops: CollectiveCommunication = collective_util.CommunicationImplementation.
+    "cross_device_ops_lib.CollectiveCommunication.AUTO": "collective_util.CommunicationImplementation.AUTO",
+    # seaborn 0.12: estimator="mean" qua pandas agg, giống np.mean trên dữ liệu đã bỏ NaN.
+    "np.mean": "'mean'",
+}
+
+
+def is_overload_stub(signature):
+    """Chữ ký lấy từ stub `@overload` (default ghi là `...`)."""
+    return re.search(r"=\s*\.\.\.\s*[,)]", signature) is not None
+
+
+def same_default(old, new):
+    """True nếu default cũ/mới cùng giá trị (1 và 1.0, 0 và False, alias) hoặc mới là sentinel."""
+    if new in SENTINEL_DEFAULTS:
+        return True
+    if old is None or new is None:  # không có default <-> có default: đổi thật
+        return False
+    old, new = DEFAULT_ALIASES.get(old, old), DEFAULT_ALIASES.get(new, new)
+    if old == new:
+        return True
+    try:
+        return ast.literal_eval(old) == ast.literal_eval(new)
+    except (ValueError, SyntaxError):
+        return False
+
+
+def drop_overload_stubs(milestones):
+    """Bỏ chữ ký stub `@overload` khỏi api_states. Nếu chỉ còn stub (không có hàm thật) thì lấy chữ ký
+    của milestone trước khi cùng tên tham số. Trả về {(version, api)} đã thay chữ ký: mọi event chữ ký
+    của API đó ở milestone ấy là so với stub nên bị bỏ."""
+    replaced, last = set(), {}
+    fixed = []
+    for milestone in milestones:
+        states = []
+        for state in milestone["api_states"]:
+            signatures = state.get("signatures") or []
+            real = [s for s in signatures if not is_overload_stub(s)]
+            if real != signatures:
+                if real:
+                    state = {**state, "signatures": real}
+                else:
+                    previous = last.get(state["name"])
+                    names = {tuple((parse_signature(s) or ([],))[0]) for s in signatures}
+                    if previous and names == {tuple((parse_signature(s) or ([],))[0]) for s in previous}:
+                        state = {**state, "signatures": previous}
+                        replaced.add((milestone["version"], state["name"]))
+            if state["status"] in PRESENT and state.get("signatures"):
+                last[state["name"]] = state["signatures"]
+            states.append(state)
+        fixed.append({**milestone, "api_states": states})
+    return fixed, replaced
 
 
 def parse_signature(sig):
@@ -189,7 +258,7 @@ def positional_to_keyword_only(library, version, previous_state, state, hint_pat
 
 
 def clean_mapping(mapping, stats):
-    milestones = mapping["milestones"]
+    milestones, stub_replaced = drop_overload_stubs(mapping["milestones"])
     kept = []
     previous = None
     for index, milestone in enumerate(milestones):
@@ -202,6 +271,12 @@ def clean_mapping(mapping, stats):
                 continue
             if kind not in KEEP_TYPES:
                 raise ValueError(f"loại event chưa phân loại: {kind} (mapping {mapping['mapping_id']})")
+            if kind in COLLAPSE_TYPES and (milestone["version"], change["api"]) in stub_replaced:
+                stats["dropped_overload_stub"] += 1
+                continue
+            if kind == "default_changed" and same_default(change["old_value"], change["new_value"]):
+                stats["dropped_same_default"] += 1
+                continue
             if kind in COLLAPSE_TYPES:
                 api = change["api"]
                 before_state, state = state_of(previous, api), state_of(milestone, api)

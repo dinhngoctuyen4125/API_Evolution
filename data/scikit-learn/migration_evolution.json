@@ -3779,77 +3779,8 @@
         ]
       },
       {
-        "version": "1.1.0",
-        "compared_to_version": "0.23.0",
-        "api_states": [
-          {
-            "name": "sklearn.preprocessing.Imputer",
-            "status": "removed",
-            "call_syntax": null,
-            "signatures": []
-          },
-          {
-            "name": "sklearn.impute.SimpleImputer",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "sklearn.impute.SimpleImputer(*, missing_values=np.nan, strategy='mean', fill_value=None, verbose='deprecated', copy=True, add_indicator=False)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "sklearn.impute.SimpleImputer",
-            "type": "default_changed",
-            "parameter": "verbose",
-            "old_value": "0",
-            "new_value": "'deprecated'",
-            "from_version": "1.0.2",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "1.0.2",
-                "path": "sklearn/impute/_base.py",
-                "line_start": 120,
-                "line_end": 597
-              },
-              {
-                "type": "public_binding",
-                "version": "1.0.2",
-                "path": "sklearn/impute/__init__.py",
-                "line_start": 4,
-                "line_end": 4
-              },
-              {
-                "type": "source",
-                "version": "1.1.0",
-                "path": "sklearn/impute/_base.py",
-                "line_start": 132,
-                "line_end": 660
-              },
-              {
-                "type": "public_binding",
-                "version": "1.1.0",
-                "path": "sklearn/impute/__init__.py",
-                "line_start": 4,
-                "line_end": 4
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.0.2",
-                "to_version": "1.1.0",
-                "from_commit_sha": "7e1e6d09bcc2eaeba98f7e737aac2ac782f0e5f1",
-                "to_commit_sha": "16625450b58f555dc3955d223f0c3b64a5686984"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "1.2.0",
-        "compared_to_version": "1.1.0",
+        "compared_to_version": "0.23.0",
         "api_states": [
           {
             "name": "sklearn.preprocessing.Imputer",

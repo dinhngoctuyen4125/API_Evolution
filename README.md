@@ -243,6 +243,10 @@ python build_migration_evolution.py --library numpy --provider $provider --resum
 - Bỏ event implementation, annotation, đường dẫn source, `class_bases_changed`, `error_message_changed` và event bề mặt class (`declared_method_*`, `public_binding_changed`).
 - Milestone không còn event nào bị bỏ; `compared_to_version` tính lại theo milestone còn lại.
 - `introduced` đổi tên thành `active`. Mọi API có mặt ở milestone đầu, hoặc chuyển từ vắng mặt sang gọi được ở mốc sau, đều có một event `active`.
+- Bỏ `default_changed` không đổi hành vi khi không truyền tham số (đã đọc source từng chỗ):
+  - Cùng giá trị, khác cách viết: `1`/`1.0`, `0`/`False`, alias trong `DEFAULT_ALIASES` (`Image.BILINEAR`/`PILImageResampling.BILINEAR`, `'coco_detection'`/`AnnotionFormat.COCO_DETECTION`/`AnnotationFormat.COCO_DETECTION`, `CollectiveCommunication.AUTO`/`CommunicationImplementation.AUTO`, `np.mean`/`'mean'`).
+  - Default mới là sentinel (`SENTINEL_DEFAULTS`: `np._NoValue`, `_NoValue`, `lib.no_default`, `'deprecated'`, `deprecated`): không truyền thì hành vi như cũ, truyền thì chỉ thêm cảnh báo deprecate. Ví dụ numpy `keepdims` 1.11.2, pandas `downcast` 2.1.0, scipy `even`/`cond`/`rcond`/`legacy` 1.12.0, sklearn `verbose` 1.1.0, seaborn `ci` 0.12.0.
+- Bỏ chữ ký stub `@overload` (default `...`) khỏi `api_states`. Nếu chỉ có stub thì lấy chữ ký milestone trước cùng tên tham số và bỏ event chữ ký của API đó ở mốc ấy (pandas `Styler.to_html` 1.5.0, 2.0.0: chữ ký thật không đổi từ 1.4.0 đến 3.0.0).
 - Wrapper chuyển tiếp nguyên vẹn làm chữ ký đổi giữa dạng che (`*args, **kwargs`) và dạng thật: bỏ event, `api_states` vẫn ghi đúng chữ ký trong source (ví dụ `numpy.product` từ 1.15.0 ghi `(*args, **kwargs)`).
 - Wrapper có đổi cách dùng thì giữ event, liệt kê trong `USAGE_CHANGING_FLIPS`: `DataFrame.transpose` 0.18.1 và 1.0.0, `Styler.render` 1.3.0, `torch.chain_matmul` 1.9.0.
 - `__init__` đổi sang `**kwargs: Unpack[X]`: nếu mọi tham số cũ là khóa của TypedDict `X` (đọc từ source Git) thì gộp thành một event `positional_to_keyword_only`. Hiện chỉ áp dụng cho 19 lớp ImageProcessor của Transformers ở 5.4.0.
@@ -283,8 +287,8 @@ python clean_migration_evolution.py --output-dir out      # ghi vào out/{librar
 
 **Kết quả hiện tại:**
 
-- 145 cặp, 653 milestone (trước: 1.559), 1.202 event (trước: 5.489).
-- Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `default_changed` 121, `parameter_kind_changed` 115, `removed` 103, `parameter_removed` 96, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
+- 145 cặp, 629 milestone (trước: 1.559), 1.142 event (trước: 5.489).
+- Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `parameter_kind_changed` 115, `removed` 103, `parameter_removed` 96, `default_changed` 61, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
 
 **`versions` của O/U:**
 
@@ -295,7 +299,7 @@ python clean_migration_evolution.py --output-dir out      # ghi vào out/{librar
 **Giới hạn và điểm cần biết:**
 
 - `tensorflow.print`: ở 1.9.0 là alias của `Print(input_, data, …)`, bị gỡ ở 1.10.0–1.11.0, quay lại ở 1.12.0 thành `print_v2(*inputs, **kwargs)`. Chuỗi `active → removed → active` (mapping 60, 64) đúng theo source.
-- 525 event lifecycle không có `source_evidence` (292 `active`, 143 `deprecated`, 90 `removed`): `active` và `removed` suy ra từ `api_source_tracks.json`, `deprecated` lấy từ `deprecated_version`.
+- 523 event lifecycle không có `source_evidence` (291 `active`, 142 `deprecated`, 90 `removed`): `active` và `removed` suy ra từ `api_source_tracks.json`, `deprecated` lấy từ `deprecated_version`.
 - `change_severity` chưa tính lại.
 - Chưa xác minh baseline của 7 cặp (pytorch 16, 21, 29–32 và tensorflow 78).
 - Đổi default hay hành vi mà source không thể hiện không có trong dữ liệu.
