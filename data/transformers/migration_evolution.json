@@ -8587,6 +8587,54 @@
             "source_evidence": []
           }
         ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.HubertForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.HubertForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.HubertForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.HubertForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/hubert/modeling_hubert.py",
+                "line_start": 1065,
+                "line_end": 1075
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/hubert/modeling_hubert.py",
+                "line_start": 969,
+                "line_end": 1105
+              }
+            ]
+          }
+        ]
       }
     ],
     "model": "gpt-6-luna",
@@ -15923,6 +15971,54 @@
             "source_evidence": []
           }
         ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.SEWDForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.SEWDForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.SEWDForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.SEWDForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/sew_d/modeling_sew_d.py",
+                "line_start": 1434,
+                "line_end": 1444
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/sew_d/modeling_sew_d.py",
+                "line_start": 1372,
+                "line_end": 1508
+              }
+            ]
+          }
+        ]
       }
     ],
     "model": "gpt-6-luna",
@@ -16015,6 +16111,54 @@
             "source_evidence": []
           }
         ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.SEWForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.SEWForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.SEWForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.SEWForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/sew/modeling_sew.py",
+                "line_start": 883,
+                "line_end": 893
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/sew/modeling_sew.py",
+                "line_start": 830,
+                "line_end": 966
+              }
+            ]
+          }
+        ]
       }
     ],
     "model": "gpt-6-luna",
@@ -16105,6 +16249,54 @@
             "source": "data/transformers/api_source_tracks.json",
             "replace_to": null,
             "source_evidence": []
+          }
+        ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.SEWForSequenceClassification.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.SEWForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.SEWForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.SEWForSequenceClassification.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/sew/modeling_sew.py",
+                "line_start": 1006,
+                "line_end": 1016
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/sew/modeling_sew.py",
+                "line_start": 975,
+                "line_end": 1076
+              }
+            ]
           }
         ]
       }
@@ -17613,6 +17805,64 @@
             "source_evidence": []
           }
         ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.TFHubertForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.TFHubertForCTC.freeze_feature_encoder",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.TFHubertForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/hubert/modeling_tf_hubert.py",
+                "line_start": 1522,
+                "line_end": 1532
+              }
+            ]
+          },
+          {
+            "api": "transformers.TFHubertForCTC.freeze_feature_encoder",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/hubert/modeling_tf_hubert.py",
+                "line_start": 1534,
+                "line_end": 1539
+              }
+            ]
+          }
+        ]
       }
     ],
     "model": "gpt-6-luna",
@@ -17703,6 +17953,64 @@
             "source": "data/transformers/api_source_tracks.json",
             "replace_to": null,
             "source_evidence": []
+          }
+        ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.TFWav2Vec2ForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.TFWav2Vec2ForCTC.freeze_feature_encoder",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.TFWav2Vec2ForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/wav2vec2/modeling_tf_wav2vec2.py",
+                "line_start": 1593,
+                "line_end": 1603
+              }
+            ]
+          },
+          {
+            "api": "transformers.TFWav2Vec2ForCTC.freeze_feature_encoder",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/wav2vec2/modeling_tf_wav2vec2.py",
+                "line_start": 1605,
+                "line_end": 1610
+              }
+            ]
           }
         ]
       }
@@ -17797,6 +18105,54 @@
             "source_evidence": []
           }
         ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.UniSpeechForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.UniSpeechForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.UniSpeechForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.UniSpeechForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/unispeech/modeling_unispeech.py",
+                "line_start": 1292,
+                "line_end": 1302
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/unispeech/modeling_unispeech.py",
+                "line_start": 1183,
+                "line_end": 1319
+              }
+            ]
+          }
+        ]
       }
     ],
     "model": "gpt-6-luna",
@@ -17887,6 +18243,54 @@
             "source": "data/transformers/api_source_tracks.json",
             "replace_to": null,
             "source_evidence": []
+          }
+        ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.UniSpeechSatForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.UniSpeechSatForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.UniSpeechSatForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.UniSpeechSatForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/unispeech_sat/modeling_unispeech_sat.py",
+                "line_start": 1287,
+                "line_end": 1297
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/unispeech_sat/modeling_unispeech_sat.py",
+                "line_start": 1179,
+                "line_end": 1315
+              }
+            ]
           }
         ]
       }
@@ -19487,6 +19891,54 @@
             "source_evidence": []
           }
         ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.Wav2Vec2ForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.Wav2Vec2ForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.Wav2Vec2ForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.Wav2Vec2ForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/wav2vec2/modeling_wav2vec2.py",
+                "line_start": 1813,
+                "line_end": 1823
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/wav2vec2/modeling_wav2vec2.py",
+                "line_start": 1606,
+                "line_end": 1742
+              }
+            ]
+          }
+        ]
       }
     ],
     "model": "gpt-6-luna",
@@ -19577,6 +20029,54 @@
             "source": "data/transformers/api_source_tracks.json",
             "replace_to": null,
             "source_evidence": []
+          }
+        ]
+      },
+      {
+        "version": "5.0.0",
+        "compared_to_version": "4.16.0",
+        "api_states": [
+          {
+            "name": "transformers.WavLMForCTC.freeze_feature_extractor",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "transformers.WavLMForCTC.freeze_feature_encoder",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "transformers.WavLMForCTC.freeze_feature_encoder(self)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "transformers.WavLMForCTC.freeze_feature_extractor",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "4.57.6",
+            "source": "manual_review: cache/transformers/source@v5.0.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "4.57.6",
+                "path": "src/transformers/models/wavlm/modeling_wavlm.py",
+                "line_start": 1168,
+                "line_end": 1178
+              },
+              {
+                "type": "source",
+                "version": "5.0.0",
+                "path": "src/transformers/models/wavlm/modeling_wavlm.py",
+                "line_start": 1106,
+                "line_end": 1242
+              }
+            ]
           }
         ]
       }

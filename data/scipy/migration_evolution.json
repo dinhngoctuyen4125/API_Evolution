@@ -4479,6 +4479,47 @@
             "source_evidence": []
           }
         ]
+      },
+      {
+        "version": "1.2.0",
+        "compared_to_version": "0.19.0",
+        "api_states": [
+          {
+            "name": "scipy.special.errprint",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "scipy.special.seterr",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "scipy.special.seterr(**kwargs)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "scipy.special.errprint",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "1.1.0",
+            "source": "manual_review: scipy commit 9365cef9f (PR #8927 'MAINT: special: remove errprint'), có trong v1.2.0",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "1.1.0",
+                "path": "scipy/special/_ufuncs_extra_code.pxi",
+                "line_start": 223,
+                "line_end": 270
+              }
+            ]
+          }
+        ]
       }
     ],
     "model": "gpt-6-luna",
@@ -5015,39 +5056,6 @@
         "api_states": [
           {
             "name": "scipy.stats.itemfreq",
-            "status": "unknown",
-            "signatures": [],
-            "call_syntax": null
-          },
-          {
-            "name": "scipy.stats.binned_statistic",
-            "status": "active",
-            "signatures": [
-              "scipy.stats.binned_statistic(x, values, statistic='mean', bins=10, range=None)"
-            ],
-            "call_syntax": null
-          }
-        ],
-        "changes": [
-          {
-            "api": "scipy.stats.binned_statistic",
-            "type": "active",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "present",
-            "from_version": null,
-            "source": "data/scipy/api_source_tracks.json",
-            "replace_to": null,
-            "source_evidence": []
-          }
-        ]
-      },
-      {
-        "version": "0.14.0",
-        "compared_to_version": "0.11.0",
-        "api_states": [
-          {
-            "name": "scipy.stats.itemfreq",
             "status": "active",
             "signatures": [
               "scipy.stats.itemfreq(a)"
@@ -5068,9 +5076,28 @@
             "api": "scipy.stats.itemfreq",
             "type": "active",
             "parameter": null,
-            "old_value": "unknown",
+            "old_value": null,
             "new_value": "present",
-            "from_version": "0.11.0",
+            "from_version": null,
+            "source": "manual_review: cache/scipy/source@v0.11.0 (bước 5 ghi unknown)",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "0.11.0",
+                "path": "scipy/stats/stats.py",
+                "line_start": 1296,
+                "line_end": 1347
+              }
+            ]
+          },
+          {
+            "api": "scipy.stats.binned_statistic",
+            "type": "active",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "present",
+            "from_version": null,
             "source": "data/scipy/api_source_tracks.json",
             "replace_to": null,
             "source_evidence": []
@@ -5079,7 +5106,7 @@
       },
       {
         "version": "1.9.0",
-        "compared_to_version": "0.14.0",
+        "compared_to_version": "0.11.0",
         "api_states": [
           {
             "name": "scipy.stats.itemfreq",

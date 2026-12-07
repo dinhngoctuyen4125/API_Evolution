@@ -270,13 +270,21 @@ python clean_migration_evolution.py --output-dir out      # ghi vào out/{librar
 - 70, 91: 1.11.0.
 - 76, 77: 1.13.1.
 - 60, 64, 105: 1.12.0.
+- 20 `torch.lu_solve`: 1.13.0. Release notes 1.12.0 ghi deprecate (PR #73806) nhưng commit đó bị revert trước khi phát hành; cảnh báo thật có từ 1.13.0 (PR #77637, `BatchLinearAlgebra.cpp`), cùng lúc `torch.linalg.lu_solve` xuất hiện.
 - 97 `tensorflow.metrics.auc` giữ 2.0.0: source không có dấu hiệu deprecation trước khi bị gỡ nên `deprecated` và `removed` cùng một mốc.
 - 51 `scipy.stats.itemfreq` và 53 `seaborn.despine`: `deprecated_version` null, không có event `deprecated`.
 
+**Mốc thêm tay** (bước 5 ghi "chưa xác định" nên bước 6 không tạo event; đã đối chiếu source, `source` của event ghi `manual_review`):
+
+- Transformers 5.0.0, 10 cặp `freeze_feature_extractor` (125, 133, 134, 135, 137, 138, 139, 140, 143, 144): API cũ `removed`. Với 137, 138 (`TFHubertForCTC`, `TFWav2Vec2ForCTC`) API mới cũng `removed` vì 5.0.0 xóa toàn bộ `modeling_tf_*.py`.
+- SciPy 1.2.0, cặp 46: `scipy.special.errprint` `removed` (commit 9365cef9f, PR #8927).
+- SciPy 0.11.0, cặp 51: `scipy.stats.itemfreq` từ `unknown` thành `active` (`def itemfreq(a)` có trong `scipy/stats/stats.py` 0.11.0); bỏ mốc 0.14.0 vì event duy nhất ở đó là `active` này.
+- Chạy lại bước 6 cho các cặp này sẽ mất mốc thêm tay; phải thêm lại.
+
 **Kết quả hiện tại:**
 
-- 145 cặp, 644 milestone (trước: 1.559), 1.189 event (trước: 5.489).
-- Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `default_changed` 121, `parameter_kind_changed` 115, `parameter_removed` 96, `removed` 90, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
+- 145 cặp, 653 milestone (trước: 1.559), 1.202 event (trước: 5.489).
+- Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `default_changed` 121, `parameter_kind_changed` 115, `removed` 103, `parameter_removed` 96, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
 
 **`versions` của O/U:**
 

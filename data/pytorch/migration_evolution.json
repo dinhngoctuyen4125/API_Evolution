@@ -1297,7 +1297,7 @@
       "deprecated_api": "torch.lu_solve",
       "replacement_api": "torch.linalg.lu_solve"
     },
-    "deprecated_version": "1.12.0",
+    "deprecated_version": "1.13.0",
     "milestones": [
       {
         "version": "1.8.0",
@@ -1334,42 +1334,8 @@
         ]
       },
       {
-        "version": "1.12.0",
-        "compared_to_version": "1.8.0",
-        "api_states": [
-          {
-            "name": "torch.lu_solve",
-            "status": "deprecated",
-            "call_syntax": null,
-            "signatures": [
-              "torch.lu_solve(self: Tensor, LU_data: Tensor, LU_pivots: Tensor)",
-              "torch.lu_solve(b, LU_data, LU_pivots, *, out=None)"
-            ]
-          },
-          {
-            "name": "torch.linalg.lu_solve",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "torch.lu_solve",
-            "type": "deprecated",
-            "parameter": null,
-            "old_value": null,
-            "new_value": "torch.linalg.lu_solve",
-            "from_version": null,
-            "source": "data/api_mapping_versions.json#id=20",
-            "replace_to": null,
-            "source_evidence": []
-          }
-        ]
-      },
-      {
         "version": "1.13.0",
-        "compared_to_version": "1.12.0",
+        "compared_to_version": "1.8.0",
         "api_states": [
           {
             "name": "torch.lu_solve",
@@ -1391,6 +1357,25 @@
           }
         ],
         "changes": [
+          {
+            "api": "torch.lu_solve",
+            "type": "deprecated",
+            "parameter": null,
+            "old_value": null,
+            "new_value": "torch.linalg.lu_solve",
+            "from_version": null,
+            "source": "data/api_mapping_versions.json#id=20",
+            "replace_to": null,
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "1.13.0",
+                "path": "aten/src/ATen/native/BatchLinearAlgebra.cpp",
+                "line_start": 2071,
+                "line_end": 2073
+              }
+            ]
+          },
           {
             "api": "torch.linalg.lu_solve",
             "type": "active",

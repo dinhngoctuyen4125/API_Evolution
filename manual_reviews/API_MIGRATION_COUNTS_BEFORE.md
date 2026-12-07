@@ -137,10 +137,10 @@ torch.lu → torch.linalg.lu_factor
 
 torch.lu_solve → torch.linalg.lu_solve
 
-| Version | 1.8.0 | 1.12.0 | 1.13.0 |
-| :-----: | :---: | :---: | :---: |
-| U | 0 | 0 | 11 |
-| O | 12 | 12 | 12 |
+| Version | 1.8.0 | 1.13.0 |
+| :-----: | :---: | :---: |
+| U | 0 | 11 |
+| O | 12 | 12 |
 
 torch.matrix_rank → torch.linalg.matrix_rank
 
@@ -347,10 +347,10 @@ scipy.signal.hanning → scipy.signal.windows.hann
 
 scipy.special.errprint → scipy.special.seterr
 
-| Version | 0.12.0 | 0.19.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 3 |
-| O | 10 | 10 |
+| Version | 0.12.0 | 0.19.0 | 1.2.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 3 | 3 |
+| O | 10 | 10 | 0 |
 
 scipy.special.sph_jn → scipy.special.spherical_jn
 
@@ -382,10 +382,10 @@ scipy.stats.chisqprob → scipy.stats.chi2.sf
 
 scipy.stats.itemfreq → scipy.stats.binned_statistic
 
-| Version | 0.11.0 | 0.14.0 | 1.9.0 |
-| :-----: | :---: | :---: | :---: |
-| U | 81 | 81 | 81 |
-| O | 0 | 14 | 0 |
+| Version | 0.11.0 | 1.9.0 |
+| :-----: | :---: | :---: |
+| U | 81 | 81 |
+| O | 14 | 0 |
 
 scipy.stats.rvs_ratio_uniforms → scipy.stats.sampling.RatioUniforms
 
@@ -872,10 +872,10 @@ transformers.GLPNFeatureExtractor → transformers.GLPNImageProcessor
 
 transformers.HubertForCTC.freeze_feature_extractor → transformers.HubertForCTC.freeze_feature_encoder
 
-| Version | 4.7.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 2 | 2 |
+| Version | 4.7.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 2 | 2 | 0 |
 
 transformers.LayoutLMv2FeatureExtractor → transformers.LayoutLMv2ImageProcessor
 
@@ -928,24 +928,24 @@ transformers.PoolFormerFeatureExtractor → transformers.PoolFormerImageProcesso
 
 transformers.SEWDForCTC.freeze_feature_extractor → transformers.SEWDForCTC.freeze_feature_encoder
 
-| Version | 4.12.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 1 | 1 |
+| Version | 4.12.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 1 | 1 | 0 |
 
 transformers.SEWForCTC.freeze_feature_extractor → transformers.SEWForCTC.freeze_feature_encoder
 
-| Version | 4.12.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 1 | 1 |
+| Version | 4.12.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 1 | 1 | 0 |
 
 transformers.SEWForSequenceClassification.freeze_feature_extractor → transformers.SEWForCTC.freeze_feature_encoder
 
-| Version | 4.12.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 0 | 0 |
+| Version | 4.12.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 0 | 0 | 0 |
 
 transformers.SegformerFeatureExtractor → transformers.SegformerImageProcessor
 
@@ -956,31 +956,31 @@ transformers.SegformerFeatureExtractor → transformers.SegformerImageProcessor
 
 transformers.TFHubertForCTC.freeze_feature_extractor → transformers.TFHubertForCTC.freeze_feature_encoder
 
-| Version | 4.9.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 1 | 1 |
+| Version | 4.9.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 0 |
+| O | 1 | 1 | 0 |
 
 transformers.TFWav2Vec2ForCTC.freeze_feature_extractor → transformers.TFWav2Vec2ForCTC.freeze_feature_encoder
 
-| Version | 4.7.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 2 |
-| O | 1 | 1 |
+| Version | 4.7.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 2 | 0 |
+| O | 1 | 1 | 0 |
 
 transformers.UniSpeechForCTC.freeze_feature_extractor → transformers.UniSpeechForCTC.freeze_feature_encoder
 
-| Version | 4.12.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 1 | 1 |
+| Version | 4.12.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 1 | 1 | 0 |
 
 transformers.UniSpeechSatForCTC.freeze_feature_extractor → transformers.UniSpeechSatForCTC.freeze_feature_encoder
 
-| Version | 4.12.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 1 | 1 |
+| Version | 4.12.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 1 | 1 | 0 |
 
 transformers.ViTFeatureExtractor → transformers.ViTImageProcessor
 
@@ -998,17 +998,17 @@ transformers.VideoMAEFeatureExtractor → transformers.VideoMAEImageProcessor
 
 transformers.Wav2Vec2ForCTC.freeze_feature_extractor → transformers.Wav2Vec2ForCTC.freeze_feature_encoder
 
-| Version | 4.4.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 8 | 8 |
+| Version | 4.4.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 8 | 8 | 0 |
 
 transformers.WavLMForCTC.freeze_feature_extractor → transformers.WavLMForCTC.freeze_feature_encoder
 
-| Version | 4.15.0 | 4.16.0 |
-| :-----: | :---: | :---: |
-| U | 0 | 1 |
-| O | 1 | 1 |
+| Version | 4.15.0 | 4.16.0 | 5.0.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 |
+| O | 1 | 1 | 0 |
 
 transformers.YolosFeatureExtractor → transformers.YolosImageProcessor
 
