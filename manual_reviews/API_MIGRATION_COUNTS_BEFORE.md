@@ -112,21 +112,21 @@ torch.cholesky → torch.linalg.cholesky
 | Version | 1.8.0 | 1.9.0 | 1.10.0 | 2.14.0 |
 | :-----: | :---: | :---: | :---: | :---: |
 | U | 438 | 438 | 469 | 469 |
-| O | 278 | 278 | 278 | 278 |
+| O | 278 | 278 | 278 | 0 |
 
 torch.eig → torch.linalg.eig
 
 | Version | 1.8.0 | 1.9.0 | 1.13.0 |
 | :-----: | :---: | :---: | :---: |
 | U | 0 | 147 | 147 |
-| O | 116 | 116 | 112 |
+| O | 116 | 116 | 0 |
 
 torch.lstsq → torch.linalg.lstsq
 
 | Version | 1.8.0 | 1.9.0 | 1.13.0 |
 | :-----: | :---: | :---: | :---: |
 | U | 0 | 145 | 145 |
-| O | 38 | 38 | 38 |
+| O | 38 | 38 | 0 |
 
 torch.lu → torch.linalg.lu_factor
 
@@ -144,10 +144,10 @@ torch.lu_solve → torch.linalg.lu_solve
 
 torch.matrix_rank → torch.linalg.matrix_rank
 
-| Version | 1.8.0 | 1.9.0 | 1.11.0 |
-| :-----: | :---: | :---: | :---: |
-| U | 42 | 41 | 49 |
-| O | 24 | 24 | 24 |
+| Version | 1.8.0 | 1.9.0 | 1.11.0 | 1.13.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 42 | 41 | 49 | 49 |
+| O | 24 | 24 | 24 | 0 |
 
 torch.nn.functional.upsample → torch.nn.functional.interpolate
 
@@ -203,14 +203,14 @@ torch.qr → torch.linalg.qr
 | Version | 1.8.0 | 1.9.0 | 1.12.0 | 2.14.0 |
 | :-----: | :---: | :---: | :---: | :---: |
 | U | 254 | 254 | 254 | 254 |
-| O | 164 | 164 | 164 | 164 |
+| O | 164 | 164 | 164 | 0 |
 
 torch.solve → torch.linalg.solve
 
 | Version | 1.8.0 | 1.9.0 | 1.12.0 | 1.13.0 |
 | :-----: | :---: | :---: | :---: | :---: |
 | U | 430 | 430 | 430 | 436 |
-| O | 115 | 115 | 117 | 117 |
+| O | 117 | 117 | 0 | 0 |
 
 torch.svd → torch.linalg.svd
 
@@ -224,7 +224,7 @@ torch.symeig → torch.linalg.eigh
 | Version | 1.8.0 | 1.9.0 | 2.0.0 |
 | :-----: | :---: | :---: | :---: |
 | U | 406 | 405 | 405 |
-| O | 400 | 400 | 400 |
+| O | 400 | 400 | 0 |
 
 torch.testing.assert_allclose → torch.testing.assert_close
 
@@ -238,7 +238,7 @@ torch.triangular_solve → torch.linalg.solve_triangular
 | Version | 1.8.0 | 1.11.0 |
 | :-----: | :---: | :---: |
 | U | 0 | 125 |
-| O | 123 | 125 |
+| O | 126 | 125 |
 
 sklearn.datasets.fetch_mldata → sklearn.datasets.fetch_openml
 
@@ -256,10 +256,10 @@ sklearn.metrics.jaccard_similarity_score → sklearn.metrics.jaccard_score
 
 sklearn.mixture.GMM → sklearn.mixture.GaussianMixture
 
-| Version | 0.9 | 0.10 | 0.11 | 0.13 | 0.16.0 | 0.17 | 0.18 | 0.20.0 | 0.23.0 | 1.8.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 0 | 0 | 0 | 0 | 684 | 684 | 683 | 683 |
-| O | 40 | 40 | 101 | 101 | 102 | 104 | 104 | 0 | 0 | 0 |
+| Version | 0.9 | 0.11 | 0.16.0 | 0.17 | 0.18 | 0.20.0 | 0.23.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 0 | 0 | 0 | 684 | 684 | 683 |
+| O | 40 | 101 | 102 | 104 | 104 | 0 | 0 |
 
 sklearn.preprocessing.Imputer → sklearn.impute.SimpleImputer
 
@@ -291,10 +291,10 @@ scipy.integrate.trapz → scipy.integrate.trapezoid
 
 scipy.interpolate.interp2d → scipy.interpolate.bisplev
 
-| Version | 0.12.0 | 0.15.0 | 1.10.0 |
+| Version | 0.12.0 | 1.10.0 | 1.14.0 |
 | :-----: | :---: | :---: | :---: |
 | U | 13 | 13 | 13 |
-| O | 149 | 149 | 149 |
+| O | 149 | 149 | 0 |
 
 scipy.linalg.pinv2 → scipy.linalg.pinv
 
@@ -648,10 +648,10 @@ tensorflow.config.experimental_run_functions_eagerly → tensorflow.config.run_f
 
 tensorflow.distribute.experimental.MultiWorkerMirroredStrategy → tensorflow.distribute.MultiWorkerMirroredStrategy
 
-| Version | 1.14.0 | 2.1.0 | 2.3.0 | 2.4.0 |
-| :-----: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 0 | 3 |
-| O | 11 | 11 | 11 | 11 |
+| Version | 1.14.0 | 2.1.0 | 2.4.0 |
+| :-----: | :---: | :---: | :---: |
+| U | 0 | 0 | 3 |
+| O | 11 | 11 | 11 |
 
 tensorflow.div → tensorflow.divide
 
@@ -816,59 +816,59 @@ tensorflow.uniform_unit_scaling_initializer → tensorflow.initializers.variance
 
 transformers.BeitFeatureExtractor → transformers.BeitImageProcessor
 
-| Version | 4.10.0 | 4.13.0 | 4.25.1 | 4.32.0 | 4.42.0 | 5.0.0 | 5.4.0 | 5.13.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 2 | 2 | 2 | 2 | 2 | 2 |
-| O | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| Version | 4.10.0 | 4.13.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 0 | 2 | 2 | 2 |
+| O | 4 | 4 | 4 | 0 | 0 |
 
 transformers.ConditionalDetrFeatureExtractor → transformers.ConditionalDetrImageProcessor
 
-| Version | 4.23.0 | 4.25.1 | 4.30.0 | 4.32.0 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 | 5.13.0 | 5.18.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
-| O | 5 | 5 | 5 | 5 | 5 | 5 | 0 | 0 | 0 | 0 |
+| Version | 4.23.0 | 4.25.1 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 2 | 2 | 2 | 2 | 2 |
+| O | 5 | 5 | 5 | 5 | 0 | 0 |
 
 transformers.ConvNextFeatureExtractor → transformers.ConvNextImageProcessor
 
-| Version | 4.17.0 | 4.25.1 | 4.32.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 2 | 2 | 2 | 2 | 2 |
-| O | 1 | 1 | 1 | 1 | 0 | 0 |
+| Version | 4.17.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 0 | 2 | 2 | 2 |
+| O | 1 | 1 | 0 | 0 |
 
 transformers.DPTFeatureExtractor → transformers.DPTImageProcessor
 
-| Version | 4.18.0 | 4.25.1 | 4.32.0 | 4.36.0 | 4.37.0 | 4.44.0 | 4.49.0 | 5.0.0 | 5.4.0 | 5.13.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| O | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| Version | 4.18.0 | 4.25.1 | 4.36.0 | 4.37.0 | 4.49.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 4 | 4 | 4 | 4 | 4 | 4 |
+| O | 4 | 4 | 4 | 4 | 4 | 0 | 0 |
 
 transformers.DeformableDetrFeatureExtractor → transformers.DeformableDetrImageProcessor
 
-| Version | 4.23.0 | 4.25.1 | 4.30.0 | 4.32.0 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 | 5.18.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| O | 4 | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| Version | 4.23.0 | 4.25.1 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 4 | 4 | 4 | 4 | 4 |
+| O | 4 | 4 | 4 | 4 | 0 | 0 |
 
 transformers.DetrFeatureExtractor → transformers.DetrImageProcessor
 
-| Version | 4.7.0 | 4.12.0 | 4.24.0 | 4.25.1 | 4.32.0 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 | 5.13.0 | 5.18.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| O | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 0 | 0 | 0 | 0 |
+| Version | 4.7.0 | 4.25.1 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 3 | 3 | 3 | 3 | 3 |
+| O | 9 | 9 | 9 | 9 | 0 | 0 |
 
 transformers.DonutFeatureExtractor → transformers.DonutImageProcessor
 
-| Version | 4.22.0 | 4.25.1 | 4.32.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 2 | 2 | 2 | 2 | 2 |
-| O | 2 | 2 | 2 | 2 | 0 | 0 |
+| Version | 4.22.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 0 | 2 | 2 | 2 |
+| O | 2 | 2 | 0 | 0 |
 
 transformers.GLPNFeatureExtractor → transformers.GLPNImageProcessor
 
-| Version | 4.18.0 | 4.25.1 | 4.32.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 1 | 1 | 1 | 1 | 1 |
-| O | 2 | 2 | 2 | 2 | 0 | 0 |
+| Version | 4.18.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 | 1 |
+| O | 2 | 2 | 0 | 0 |
 
 transformers.HubertForCTC.freeze_feature_extractor → transformers.HubertForCTC.freeze_feature_encoder
 
@@ -879,52 +879,52 @@ transformers.HubertForCTC.freeze_feature_extractor → transformers.HubertForCTC
 
 transformers.LayoutLMv2FeatureExtractor → transformers.LayoutLMv2ImageProcessor
 
-| Version | 4.10.0 | 4.13.0 | 4.22.0 | 4.25.1 | 4.32.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 0 | 6 | 6 | 6 | 6 | 6 |
-| O | 10 | 10 | 10 | 10 | 10 | 10 | 0 | 0 |
+| Version | 4.10.0 | 4.13.0 | 4.22.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 0 | 0 | 6 | 6 | 6 |
+| O | 10 | 10 | 10 | 10 | 0 | 0 |
 
 transformers.MaskFormerFeatureExtractor → transformers.MaskFormerImageProcessor
 
-| Version | 4.17.0 | 4.18.0 | 4.23.0 | 4.24.0 | 4.25.1 | 4.26.0 | 4.31.0 | 4.32.0 | 4.42.0 | 4.54.0 | 5.0.0 | 5.4.0 | 5.13.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 0 | 0 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| O | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| Version | 4.17.0 | 4.18.0 | 4.25.1 | 4.26.0 | 4.42.0 | 4.54.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 0 | 4 | 4 | 4 | 4 | 4 | 4 |
+| O | 4 | 4 | 4 | 4 | 4 | 4 | 0 | 0 |
 
 transformers.MobileNetV1FeatureExtractor → transformers.MobileNetV1ImageProcessor
 
-| Version | 4.25.1 | 4.32.0 | 4.35.0 | 4.36.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| O | 2 | 2 | 2 | 2 | 2 | 0 | 0 |
+| Version | 4.25.1 | 4.35.0 | 4.36.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: |
+| U | 1 | 1 | 1 | 1 | 1 |
+| O | 2 | 2 | 2 | 0 | 0 |
 
 transformers.MobileViTFeatureExtractor → transformers.MobileViTImageProcessor
 
-| Version | 4.21.0 | 4.25.1 | 4.32.0 | 4.35.0 | 4.36.0 | 4.37.0 | 4.44.0 | 4.54.0 | 5.0.0 | 5.4.0 | 5.13.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 | 3 |
-| O | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 | 0 |
+| Version | 4.21.0 | 4.25.1 | 4.35.0 | 4.36.0 | 4.54.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 3 | 3 | 3 | 3 | 3 | 3 |
+| O | 2 | 2 | 2 | 2 | 2 | 0 | 0 |
 
 transformers.OwlViTFeatureExtractor → transformers.OwlViTImageProcessor
 
-| Version | 4.21.0 | 4.22.0 | 4.25.1 | 4.32.0 | 4.33.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 1 | 1 | 1 | 1 | 1 | 1 |
-| O | 2 | 2 | 2 | 2 | 2 | 2 | 0 | 0 |
+| Version | 4.21.0 | 4.22.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 0 | 1 | 1 | 1 |
+| O | 2 | 2 | 2 | 0 | 0 |
 
 transformers.PerceiverFeatureExtractor → transformers.PerceiverImageProcessor
 
-| Version | 4.13.0 | 4.25.1 | 4.32.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 3 | 3 | 3 | 3 | 3 |
-| O | 7 | 7 | 7 | 7 | 0 | 0 |
+| Version | 4.13.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 0 | 3 | 3 | 3 |
+| O | 7 | 7 | 0 | 0 |
 
 transformers.PoolFormerFeatureExtractor → transformers.PoolFormerImageProcessor
 
-| Version | 4.17.0 | 4.25.1 | 4.32.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 1 | 1 | 1 | 1 | 1 |
-| O | 1 | 1 | 1 | 1 | 0 | 0 |
+| Version | 4.17.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 | 1 |
+| O | 1 | 1 | 0 | 0 |
 
 transformers.SEWDForCTC.freeze_feature_extractor → transformers.SEWDForCTC.freeze_feature_encoder
 
@@ -949,10 +949,10 @@ transformers.SEWForSequenceClassification.freeze_feature_extractor → transform
 
 transformers.SegformerFeatureExtractor → transformers.SegformerImageProcessor
 
-| Version | 4.12.0 | 4.13.0 | 4.25.1 | 4.32.0 | 4.42.0 | 5.0.0 | 5.4.0 | 5.13.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 3 | 3 | 3 | 3 | 3 | 3 |
-| O | 6 | 6 | 6 | 6 | 6 | 0 | 0 | 0 |
+| Version | 4.12.0 | 4.13.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 0 | 3 | 3 | 3 |
+| O | 6 | 6 | 6 | 0 | 0 |
 
 transformers.TFHubertForCTC.freeze_feature_extractor → transformers.TFHubertForCTC.freeze_feature_encoder
 
@@ -984,17 +984,17 @@ transformers.UniSpeechSatForCTC.freeze_feature_extractor → transformers.UniSpe
 
 transformers.ViTFeatureExtractor → transformers.ViTImageProcessor
 
-| Version | 4.5.0 | 4.6.0 | 4.25.1 | 4.32.0 | 4.44.0 | 4.47.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 0 | 6 | 6 | 6 | 6 | 6 | 6 |
-| O | 9 | 9 | 9 | 9 | 9 | 9 | 0 | 0 |
+| Version | 4.5.0 | 4.6.0 | 4.25.1 | 4.47.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 0 | 6 | 6 | 6 | 6 |
+| O | 9 | 9 | 9 | 9 | 0 | 0 |
 
 transformers.VideoMAEFeatureExtractor → transformers.VideoMAEImageProcessor
 
-| Version | 4.22.0 | 4.25.1 | 4.32.0 | 4.44.0 | 5.0.0 | 5.4.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 4 | 4 | 4 | 4 | 4 |
-| O | 6 | 6 | 6 | 6 | 0 | 0 |
+| Version | 4.22.0 | 4.25.1 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: |
+| U | 0 | 4 | 4 | 4 |
+| O | 6 | 6 | 0 | 0 |
 
 transformers.Wav2Vec2ForCTC.freeze_feature_extractor → transformers.Wav2Vec2ForCTC.freeze_feature_encoder
 
@@ -1012,7 +1012,7 @@ transformers.WavLMForCTC.freeze_feature_extractor → transformers.WavLMForCTC.f
 
 transformers.YolosFeatureExtractor → transformers.YolosImageProcessor
 
-| Version | 4.19.0 | 4.25.1 | 4.32.0 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 | 5.18.0 |
-| :-----: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| U | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
-| O | 3 | 3 | 3 | 3 | 3 | 0 | 0 | 0 |
+| Version | 4.19.0 | 4.25.1 | 4.38.0 | 4.42.0 | 5.0.0 | 5.4.0 |
+| :-----: | :---: | :---: | :---: | :---: | :---: | :---: |
+| U | 0 | 1 | 1 | 1 | 1 | 1 |
+| O | 3 | 3 | 3 | 3 | 0 | 0 |

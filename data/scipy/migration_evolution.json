@@ -1036,93 +1036,8 @@
         ]
       },
       {
-        "version": "0.15.0",
-        "compared_to_version": "0.12.0",
-        "api_states": [
-          {
-            "name": "scipy.interpolate.interp2d",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "scipy.interpolate.interp2d(x, y, z, kind='linear', copy=True, bounds_error=False, fill_value=None)"
-            ]
-          },
-          {
-            "name": "scipy.interpolate.bisplev",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "scipy.interpolate.bisplev(x, y, tck, dx=0, dy=0)"
-            ]
-          }
-        ],
-        "changes": [
-          {
-            "api": "scipy.interpolate.interp2d",
-            "type": "parameter_added",
-            "parameter": "assume_sorted",
-            "old_value": null,
-            "new_value": "False",
-            "from_version": "0.14.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "0.14.1",
-                "path": "scipy/interpolate/interpolate.py",
-                "line_start": 83,
-                "line_end": 284
-              },
-              {
-                "type": "public_import",
-                "version": "0.14.1",
-                "path": "scipy/interpolate/__init__.py",
-                "line_start": 160,
-                "line_end": 160
-              },
-              {
-                "type": "wildcard_export",
-                "version": "0.14.1",
-                "path": "scipy/interpolate/interpolate.py",
-                "line_start": 5,
-                "line_end": 7
-              },
-              {
-                "type": "source",
-                "version": "0.15.0",
-                "path": "scipy/interpolate/interpolate.py",
-                "line_start": 91,
-                "line_end": 306
-              },
-              {
-                "type": "public_import",
-                "version": "0.15.0",
-                "path": "scipy/interpolate/__init__.py",
-                "line_start": 160,
-                "line_end": 160
-              },
-              {
-                "type": "wildcard_export",
-                "version": "0.15.0",
-                "path": "scipy/interpolate/interpolate.py",
-                "line_start": 5,
-                "line_end": 7
-              },
-              {
-                "type": "git_diff",
-                "from_version": "0.14.1",
-                "to_version": "0.15.0",
-                "from_commit_sha": "f9fbd6ccdbfb26698dbaa55bff3b00022ca6d31d",
-                "to_commit_sha": "88fc9b098c4e9604b280f16f7c5530b81ab1d45c"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "1.10.0",
-        "compared_to_version": "0.15.0",
+        "compared_to_version": "0.12.0",
         "api_states": [
           {
             "name": "scipy.interpolate.interp2d",
@@ -1152,6 +1067,47 @@
             "source": "data/api_mapping_versions.json#id=38",
             "replace_to": null,
             "source_evidence": []
+          }
+        ]
+      },
+      {
+        "version": "1.14.0",
+        "compared_to_version": "1.10.0",
+        "api_states": [
+          {
+            "name": "scipy.interpolate.interp2d",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "scipy.interpolate.bisplev",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "scipy.interpolate.bisplev(x, y, tck, dx=0, dy=0)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "scipy.interpolate.interp2d",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "1.13.1",
+            "source": "manual_review: từ 1.14.0 class interp2d chỉ còn __init__ `raise NotImplementedError` (docstring: '.. versionremoved:: 1.14.0 `interp2d` has been removed in SciPy 1.14.0'), gọi là lỗi",
+            "replace_to": "scipy.interpolate.bisplev",
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "1.14.0",
+                "path": "scipy/interpolate/_interpolate.py",
+                "line_start": 108,
+                "line_end": 129
+              }
+            ]
           }
         ]
       }

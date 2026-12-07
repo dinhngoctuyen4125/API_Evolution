@@ -479,11 +479,9 @@
         "api_states": [
           {
             "name": "torch.cholesky",
-            "status": "deprecated",
+            "status": "removed",
             "call_syntax": null,
-            "signatures": [
-              "torch.cholesky(input: Tensor, upper: bool=False, *, out=None)"
-            ]
+            "signatures": []
           },
           {
             "name": "torch.linalg.cholesky",
@@ -498,163 +496,20 @@
         "changes": [
           {
             "api": "torch.cholesky",
-            "type": "parameter_removed",
-            "parameter": "self",
-            "old_value": null,
-            "new_value": null,
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
             "from_version": "2.13.0",
-            "source": null,
-            "replace_to": null,
+            "source": "manual_review: từ 2.14.0 torch.cholesky chỉ còn stub `raise RuntimeError(\"This function was deprecated since version 1.9 and is now removed...\")` trong torch/_linalg_utils.py, gọi là lỗi",
+            "replace_to": "torch.linalg.cholesky",
             "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "2.13.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 9324,
-                "line_end": 9324
-              },
-              {
-                "type": "binding_generator",
-                "version": "2.13.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 300,
-                "line_end": 309
-              },
-              {
-                "type": "python_export",
-                "version": "2.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 2212,
-                "line_end": 2224
-              },
               {
                 "type": "source",
                 "version": "2.14.0",
                 "path": "torch/_linalg_utils.py",
                 "line_start": 74,
                 "line_end": 82
-              },
-              {
-                "type": "public_binding",
-                "version": "2.14.0",
-                "path": "torch/__init__.py",
-                "line_start": 2806,
-                "line_end": 2814
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.13.0",
-                "to_version": "2.14.0",
-                "from_commit_sha": "cf30153c4c131c8164ee7798e5022d810682e2cb",
-                "to_commit_sha": "2b3ec34829036a65cd9d1398ea72a0167dc37470"
-              }
-            ]
-          },
-          {
-            "api": "torch.cholesky",
-            "type": "parameter_added",
-            "parameter": "input",
-            "old_value": null,
-            "new_value": null,
-            "from_version": "2.13.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "2.13.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 9324,
-                "line_end": 9324
-              },
-              {
-                "type": "binding_generator",
-                "version": "2.13.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 300,
-                "line_end": 309
-              },
-              {
-                "type": "python_export",
-                "version": "2.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 2212,
-                "line_end": 2224
-              },
-              {
-                "type": "source",
-                "version": "2.14.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 74,
-                "line_end": 82
-              },
-              {
-                "type": "public_binding",
-                "version": "2.14.0",
-                "path": "torch/__init__.py",
-                "line_start": 2806,
-                "line_end": 2814
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.13.0",
-                "to_version": "2.14.0",
-                "from_commit_sha": "cf30153c4c131c8164ee7798e5022d810682e2cb",
-                "to_commit_sha": "2b3ec34829036a65cd9d1398ea72a0167dc37470"
-              }
-            ]
-          },
-          {
-            "api": "torch.cholesky",
-            "type": "parameter_added",
-            "parameter": "out",
-            "old_value": null,
-            "new_value": "None",
-            "from_version": "2.13.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "2.13.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 9324,
-                "line_end": 9324
-              },
-              {
-                "type": "binding_generator",
-                "version": "2.13.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 300,
-                "line_end": 309
-              },
-              {
-                "type": "python_export",
-                "version": "2.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 2212,
-                "line_end": 2224
-              },
-              {
-                "type": "source",
-                "version": "2.14.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 74,
-                "line_end": 82
-              },
-              {
-                "type": "public_binding",
-                "version": "2.14.0",
-                "path": "torch/__init__.py",
-                "line_start": 2806,
-                "line_end": 2814
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.13.0",
-                "to_version": "2.14.0",
-                "from_commit_sha": "cf30153c4c131c8164ee7798e5022d810682e2cb",
-                "to_commit_sha": "2b3ec34829036a65cd9d1398ea72a0167dc37470"
               }
             ]
           }
@@ -761,11 +616,9 @@
         "api_states": [
           {
             "name": "torch.eig",
-            "status": "deprecated",
+            "status": "removed",
             "call_syntax": null,
-            "signatures": [
-              "torch.eig(self: Tensor, eigenvectors: bool=False, *, e=None, v=None)"
-            ]
+            "signatures": []
           },
           {
             "name": "torch.linalg.eig",
@@ -780,109 +633,20 @@
         "changes": [
           {
             "api": "torch.eig",
-            "type": "parameter_added",
-            "parameter": "e",
-            "old_value": null,
-            "new_value": "None",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
             "from_version": "1.12.1",
-            "source": null,
-            "replace_to": null,
+            "source": "manual_review: từ 1.13.0 torch.eig chỉ còn stub `raise RuntimeError(\"This function was deprecated since version 1.9 and is now removed...\")` trong torch/_linalg_utils.py, gọi là lỗi",
+            "replace_to": "torch.linalg.eig",
             "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.12.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7584,
-                "line_end": 7584
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.12.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 265,
-                "line_end": 273
-              },
-              {
-                "type": "python_export",
-                "version": "1.12.1",
-                "path": "torch/__init__.py",
-                "line_start": 797,
-                "line_end": 804
-              },
               {
                 "type": "source",
                 "version": "1.13.0",
                 "path": "torch/_linalg_utils.py",
                 "line_start": 121,
                 "line_end": 126
-              },
-              {
-                "type": "public_binding",
-                "version": "1.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 934,
-                "line_end": 939
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.12.1",
-                "to_version": "1.13.0",
-                "from_commit_sha": "664058fa83f1d8eede5d66418abff6e20bd76ca8",
-                "to_commit_sha": "7c98e70d44abc7a1aead68b6ea6c8adc8c554db5"
-              }
-            ]
-          },
-          {
-            "api": "torch.eig",
-            "type": "parameter_added",
-            "parameter": "v",
-            "old_value": null,
-            "new_value": "None",
-            "from_version": "1.12.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.12.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7584,
-                "line_end": 7584
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.12.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 265,
-                "line_end": 273
-              },
-              {
-                "type": "python_export",
-                "version": "1.12.1",
-                "path": "torch/__init__.py",
-                "line_start": 797,
-                "line_end": 804
-              },
-              {
-                "type": "source",
-                "version": "1.13.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 121,
-                "line_end": 126
-              },
-              {
-                "type": "public_binding",
-                "version": "1.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 934,
-                "line_end": 939
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.12.1",
-                "to_version": "1.13.0",
-                "from_commit_sha": "664058fa83f1d8eede5d66418abff6e20bd76ca8",
-                "to_commit_sha": "7c98e70d44abc7a1aead68b6ea6c8adc8c554db5"
               }
             ]
           }
@@ -953,7 +717,8 @@
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "torch.linalg.lstsq(self: Tensor, b: Tensor, rcond: float?=None, *, driver: str?=None)"
+              "torch.linalg.lstsq(self: Tensor, b: Tensor, rcond: float?=None, *, driver: str?=None)",
+              "torch.linalg.lstsq(input, b, rcond=None, *, driver=None, out=None)"
             ]
           }
         ],
@@ -988,181 +753,37 @@
         "api_states": [
           {
             "name": "torch.lstsq",
-            "status": "deprecated",
+            "status": "removed",
             "call_syntax": null,
-            "signatures": [
-              "torch.lstsq(input: Tensor, A: Tensor, *, out=None)"
-            ]
+            "signatures": []
           },
           {
             "name": "torch.linalg.lstsq",
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "torch.linalg.lstsq(self: Tensor, b: Tensor, rcond: float?=None, *, driver: str?=None)"
+              "torch.linalg.lstsq(self: Tensor, b: Tensor, rcond: float?=None, *, driver: str?=None)",
+              "torch.linalg.lstsq(input, b, rcond=None, *, driver=None, out=None)"
             ]
           }
         ],
         "changes": [
           {
             "api": "torch.lstsq",
-            "type": "parameter_removed",
-            "parameter": "self",
-            "old_value": null,
-            "new_value": null,
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
             "from_version": "1.12.1",
-            "source": null,
-            "replace_to": null,
+            "source": "manual_review: từ 1.13.0 torch.lstsq chỉ còn stub `raise RuntimeError(\"This function was deprecated since version 1.9 and is now removed...\")` trong torch/_linalg_utils.py, gọi là lỗi",
+            "replace_to": "torch.linalg.lstsq",
             "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.12.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7530,
-                "line_end": 7530
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.12.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 265,
-                "line_end": 273
-              },
-              {
-                "type": "python_export",
-                "version": "1.12.1",
-                "path": "torch/__init__.py",
-                "line_start": 797,
-                "line_end": 804
-              },
               {
                 "type": "source",
                 "version": "1.13.0",
                 "path": "torch/_linalg_utils.py",
                 "line_start": 114,
                 "line_end": 118
-              },
-              {
-                "type": "public_binding",
-                "version": "1.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 934,
-                "line_end": 939
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.12.1",
-                "to_version": "1.13.0",
-                "from_commit_sha": "664058fa83f1d8eede5d66418abff6e20bd76ca8",
-                "to_commit_sha": "7c98e70d44abc7a1aead68b6ea6c8adc8c554db5"
-              }
-            ]
-          },
-          {
-            "api": "torch.lstsq",
-            "type": "parameter_added",
-            "parameter": "input",
-            "old_value": null,
-            "new_value": null,
-            "from_version": "1.12.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.12.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7530,
-                "line_end": 7530
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.12.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 265,
-                "line_end": 273
-              },
-              {
-                "type": "python_export",
-                "version": "1.12.1",
-                "path": "torch/__init__.py",
-                "line_start": 797,
-                "line_end": 804
-              },
-              {
-                "type": "source",
-                "version": "1.13.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 114,
-                "line_end": 118
-              },
-              {
-                "type": "public_binding",
-                "version": "1.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 934,
-                "line_end": 939
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.12.1",
-                "to_version": "1.13.0",
-                "from_commit_sha": "664058fa83f1d8eede5d66418abff6e20bd76ca8",
-                "to_commit_sha": "7c98e70d44abc7a1aead68b6ea6c8adc8c554db5"
-              }
-            ]
-          },
-          {
-            "api": "torch.lstsq",
-            "type": "parameter_added",
-            "parameter": "out",
-            "old_value": null,
-            "new_value": "None",
-            "from_version": "1.12.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.12.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7530,
-                "line_end": 7530
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.12.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 265,
-                "line_end": 273
-              },
-              {
-                "type": "python_export",
-                "version": "1.12.1",
-                "path": "torch/__init__.py",
-                "line_start": 797,
-                "line_end": 804
-              },
-              {
-                "type": "source",
-                "version": "1.13.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 114,
-                "line_end": 118
-              },
-              {
-                "type": "public_binding",
-                "version": "1.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 934,
-                "line_end": 939
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.12.1",
-                "to_version": "1.13.0",
-                "from_commit_sha": "664058fa83f1d8eede5d66418abff6e20bd76ca8",
-                "to_commit_sha": "7c98e70d44abc7a1aead68b6ea6c8adc8c554db5"
               }
             ]
           }
@@ -1580,6 +1201,48 @@
                 "to_version": "1.11.0",
                 "from_commit_sha": "71f889c7d265b9636b93ede9d651c0a9c4bee191",
                 "to_commit_sha": "bc2c6edaf163b1a1330e37a6e34caf8c553e4755"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "version": "1.13.0",
+        "compared_to_version": "1.11.0",
+        "api_states": [
+          {
+            "name": "torch.matrix_rank",
+            "status": "removed",
+            "call_syntax": null,
+            "signatures": []
+          },
+          {
+            "name": "torch.linalg.matrix_rank",
+            "status": "active",
+            "call_syntax": null,
+            "signatures": [
+              "torch.linalg.matrix_rank(self: Tensor, tol: float, hermitian: bool=False)",
+              "torch.linalg.matrix_rank(A, *, atol=None, rtol=None, hermitian=False, out=None)"
+            ]
+          }
+        ],
+        "changes": [
+          {
+            "api": "torch.matrix_rank",
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
+            "from_version": "1.12.1",
+            "source": "manual_review: từ 1.13.0 torch.matrix_rank chỉ còn stub `raise RuntimeError(\"This function was deprecated since version 1.9 and is now removed...\")` trong torch/_linalg_utils.py, gọi là lỗi",
+            "replace_to": "torch.linalg.matrix_rank",
+            "source_evidence": [
+              {
+                "type": "source",
+                "version": "1.13.0",
+                "path": "torch/_linalg_utils.py",
+                "line_start": 101,
+                "line_end": 105
               }
             ]
           }
@@ -2988,11 +2651,9 @@
         "api_states": [
           {
             "name": "torch.qr",
-            "status": "deprecated",
+            "status": "removed",
             "call_syntax": null,
-            "signatures": [
-              "torch.qr(input: Tensor, some: bool=True, *, out=None)"
-            ]
+            "signatures": []
           },
           {
             "name": "torch.linalg.qr",
@@ -3007,163 +2668,20 @@
         "changes": [
           {
             "api": "torch.qr",
-            "type": "parameter_removed",
-            "parameter": "self",
-            "old_value": null,
-            "new_value": null,
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
             "from_version": "2.13.0",
-            "source": null,
-            "replace_to": null,
+            "source": "manual_review: từ 2.14.0 torch.qr chỉ còn stub `raise RuntimeError(\"This function was deprecated since version 1.9 and is now removed...\")` trong torch/_linalg_utils.py, gọi là lỗi",
+            "replace_to": "torch.linalg.qr",
             "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "2.13.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 9357,
-                "line_end": 9357
-              },
-              {
-                "type": "binding_generator",
-                "version": "2.13.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 300,
-                "line_end": 309
-              },
-              {
-                "type": "python_export",
-                "version": "2.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 2212,
-                "line_end": 2224
-              },
               {
                 "type": "source",
                 "version": "2.14.0",
                 "path": "torch/_linalg_utils.py",
                 "line_start": 164,
                 "line_end": 183
-              },
-              {
-                "type": "public_binding",
-                "version": "2.14.0",
-                "path": "torch/__init__.py",
-                "line_start": 2806,
-                "line_end": 2814
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.13.0",
-                "to_version": "2.14.0",
-                "from_commit_sha": "cf30153c4c131c8164ee7798e5022d810682e2cb",
-                "to_commit_sha": "2b3ec34829036a65cd9d1398ea72a0167dc37470"
-              }
-            ]
-          },
-          {
-            "api": "torch.qr",
-            "type": "parameter_added",
-            "parameter": "input",
-            "old_value": null,
-            "new_value": null,
-            "from_version": "2.13.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "2.13.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 9357,
-                "line_end": 9357
-              },
-              {
-                "type": "binding_generator",
-                "version": "2.13.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 300,
-                "line_end": 309
-              },
-              {
-                "type": "python_export",
-                "version": "2.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 2212,
-                "line_end": 2224
-              },
-              {
-                "type": "source",
-                "version": "2.14.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 164,
-                "line_end": 183
-              },
-              {
-                "type": "public_binding",
-                "version": "2.14.0",
-                "path": "torch/__init__.py",
-                "line_start": 2806,
-                "line_end": 2814
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.13.0",
-                "to_version": "2.14.0",
-                "from_commit_sha": "cf30153c4c131c8164ee7798e5022d810682e2cb",
-                "to_commit_sha": "2b3ec34829036a65cd9d1398ea72a0167dc37470"
-              }
-            ]
-          },
-          {
-            "api": "torch.qr",
-            "type": "parameter_added",
-            "parameter": "out",
-            "old_value": null,
-            "new_value": "None",
-            "from_version": "2.13.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "2.13.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 9357,
-                "line_end": 9357
-              },
-              {
-                "type": "binding_generator",
-                "version": "2.13.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 300,
-                "line_end": 309
-              },
-              {
-                "type": "python_export",
-                "version": "2.13.0",
-                "path": "torch/__init__.py",
-                "line_start": 2212,
-                "line_end": 2224
-              },
-              {
-                "type": "source",
-                "version": "2.14.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 164,
-                "line_end": 183
-              },
-              {
-                "type": "public_binding",
-                "version": "2.14.0",
-                "path": "torch/__init__.py",
-                "line_start": 2806,
-                "line_end": 2814
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.13.0",
-                "to_version": "2.14.0",
-                "from_commit_sha": "cf30153c4c131c8164ee7798e5022d810682e2cb",
-                "to_commit_sha": "2b3ec34829036a65cd9d1398ea72a0167dc37470"
               }
             ]
           }
@@ -3191,7 +2709,8 @@
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "torch.solve(self: Tensor, A: Tensor)"
+              "torch.solve(self: Tensor, A: Tensor)",
+              "torch.solve(input, A, *, out=None)"
             ]
           },
           {
@@ -3199,7 +2718,8 @@
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "torch.linalg.solve(input: Tensor, other: Tensor)"
+              "torch.linalg.solve(input: Tensor, other: Tensor)",
+              "torch.linalg.solve(input, other, *, out=None)"
             ]
           }
         ],
@@ -3237,7 +2757,8 @@
             "status": "deprecated",
             "call_syntax": null,
             "signatures": [
-              "torch.solve(self: Tensor, A: Tensor)"
+              "torch.solve(self: Tensor, A: Tensor)",
+              "torch.solve(input, A, *, out=None)"
             ]
           },
           {
@@ -3245,7 +2766,8 @@
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "torch.linalg.solve(input: Tensor, other: Tensor)"
+              "torch.linalg.solve(input: Tensor, other: Tensor)",
+              "torch.linalg.solve(input, other, *, out=None)"
             ]
           }
         ],
@@ -3269,181 +2791,37 @@
         "api_states": [
           {
             "name": "torch.solve",
-            "status": "deprecated",
+            "status": "removed",
             "call_syntax": null,
-            "signatures": [
-              "torch.solve(input: Tensor, A: Tensor, *, out=None)"
-            ]
+            "signatures": []
           },
           {
             "name": "torch.linalg.solve",
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "torch.linalg.solve(input: Tensor, other: Tensor)"
+              "torch.linalg.solve(input: Tensor, other: Tensor)",
+              "torch.linalg.solve(input, other, *, out=None)"
             ]
           }
         ],
         "changes": [
           {
             "api": "torch.solve",
-            "type": "parameter_removed",
-            "parameter": "self",
-            "old_value": null,
-            "new_value": null,
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
             "from_version": "1.11.0",
-            "source": null,
-            "replace_to": null,
+            "source": "manual_review: từ 1.12.0 torch.solve chỉ còn stub `raise RuntimeError(\"This function was deprecated since version 1.9 and is now removed...\")` trong torch/_linalg_utils.py, gọi là lỗi",
+            "replace_to": "torch.linalg.solve",
             "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.11.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7082,
-                "line_end": 7082
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.11.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 175,
-                "line_end": 177
-              },
-              {
-                "type": "python_export",
-                "version": "1.11.0",
-                "path": "torch/__init__.py",
-                "line_start": 740,
-                "line_end": 744
-              },
               {
                 "type": "source",
                 "version": "1.12.0",
                 "path": "torch/_linalg_utils.py",
                 "line_start": 105,
                 "line_end": 108
-              },
-              {
-                "type": "public_binding",
-                "version": "1.12.0",
-                "path": "torch/__init__.py",
-                "line_start": 938,
-                "line_end": 938
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.11.0",
-                "to_version": "1.12.0",
-                "from_commit_sha": "bc2c6edaf163b1a1330e37a6e34caf8c553e4755",
-                "to_commit_sha": "67ece03c8cd632cce9523cd96efde6f2d1cc8121"
-              }
-            ]
-          },
-          {
-            "api": "torch.solve",
-            "type": "parameter_added",
-            "parameter": "input",
-            "old_value": null,
-            "new_value": null,
-            "from_version": "1.11.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.11.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7082,
-                "line_end": 7082
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.11.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 175,
-                "line_end": 177
-              },
-              {
-                "type": "python_export",
-                "version": "1.11.0",
-                "path": "torch/__init__.py",
-                "line_start": 740,
-                "line_end": 744
-              },
-              {
-                "type": "source",
-                "version": "1.12.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 105,
-                "line_end": 108
-              },
-              {
-                "type": "public_binding",
-                "version": "1.12.0",
-                "path": "torch/__init__.py",
-                "line_start": 938,
-                "line_end": 938
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.11.0",
-                "to_version": "1.12.0",
-                "from_commit_sha": "bc2c6edaf163b1a1330e37a6e34caf8c553e4755",
-                "to_commit_sha": "67ece03c8cd632cce9523cd96efde6f2d1cc8121"
-              }
-            ]
-          },
-          {
-            "api": "torch.solve",
-            "type": "parameter_added",
-            "parameter": "out",
-            "old_value": null,
-            "new_value": "None",
-            "from_version": "1.11.0",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.11.0",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 7082,
-                "line_end": 7082
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.11.0",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 175,
-                "line_end": 177
-              },
-              {
-                "type": "python_export",
-                "version": "1.11.0",
-                "path": "torch/__init__.py",
-                "line_start": 740,
-                "line_end": 744
-              },
-              {
-                "type": "source",
-                "version": "1.12.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 105,
-                "line_end": 108
-              },
-              {
-                "type": "public_binding",
-                "version": "1.12.0",
-                "path": "torch/__init__.py",
-                "line_start": 938,
-                "line_end": 938
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.11.0",
-                "to_version": "1.12.0",
-                "from_commit_sha": "bc2c6edaf163b1a1330e37a6e34caf8c553e4755",
-                "to_commit_sha": "67ece03c8cd632cce9523cd96efde6f2d1cc8121"
               }
             ]
           }
@@ -3455,18 +2833,17 @@
         "api_states": [
           {
             "name": "torch.solve",
-            "status": "deprecated",
+            "status": "removed",
             "call_syntax": null,
-            "signatures": [
-              "torch.solve(input: Tensor, A: Tensor, *, out=None)"
-            ]
+            "signatures": []
           },
           {
             "name": "torch.linalg.solve",
             "status": "active",
             "call_syntax": null,
             "signatures": [
-              "torch.linalg.solve(A: Tensor, B: Tensor, *, left: bool=True)"
+              "torch.linalg.solve(A: Tensor, B: Tensor, *, left: bool=True)",
+              "torch.linalg.solve(A, B, *, left=True, out=None)"
             ]
           }
         ],
@@ -4327,11 +3704,9 @@
         "api_states": [
           {
             "name": "torch.symeig",
-            "status": "deprecated",
+            "status": "removed",
             "call_syntax": null,
-            "signatures": [
-              "torch.symeig(input, eigenvectors=False, upper=True, *, out=None)"
-            ]
+            "signatures": []
           },
           {
             "name": "torch.linalg.eigh",
@@ -4346,163 +3721,20 @@
         "changes": [
           {
             "api": "torch.symeig",
-            "type": "parameter_removed",
-            "parameter": "self",
-            "old_value": null,
-            "new_value": null,
+            "type": "removed",
+            "parameter": null,
+            "old_value": "present",
+            "new_value": "absent",
             "from_version": "1.13.1",
-            "source": null,
-            "replace_to": null,
+            "source": "manual_review: từ 2.0.0 torch.symeig chỉ còn stub `raise RuntimeError(\"This function was deprecated since version 1.9 and is now removed...\")` trong torch/_linalg_utils.py, gọi là lỗi",
+            "replace_to": "torch.linalg.eigh",
             "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.13.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 8164,
-                "line_end": 8164
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.13.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 273,
-                "line_end": 282
-              },
-              {
-                "type": "python_export",
-                "version": "1.13.1",
-                "path": "torch/__init__.py",
-                "line_start": 817,
-                "line_end": 824
-              },
               {
                 "type": "source",
                 "version": "2.0.0",
                 "path": "torch/_linalg_utils.py",
                 "line_start": 116,
                 "line_end": 121
-              },
-              {
-                "type": "public_binding",
-                "version": "2.0.0",
-                "path": "torch/__init__.py",
-                "line_start": 1324,
-                "line_end": 1324
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.13.1",
-                "to_version": "2.0.0",
-                "from_commit_sha": "49444c3e546bf240bed24a101e747422d1f8a0ee",
-                "to_commit_sha": "c263bd43e8e8502d4726643bc6fd046f0130ac0e"
-              }
-            ]
-          },
-          {
-            "api": "torch.symeig",
-            "type": "parameter_added",
-            "parameter": "input",
-            "old_value": null,
-            "new_value": null,
-            "from_version": "1.13.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.13.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 8164,
-                "line_end": 8164
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.13.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 273,
-                "line_end": 282
-              },
-              {
-                "type": "python_export",
-                "version": "1.13.1",
-                "path": "torch/__init__.py",
-                "line_start": 817,
-                "line_end": 824
-              },
-              {
-                "type": "source",
-                "version": "2.0.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 116,
-                "line_end": 121
-              },
-              {
-                "type": "public_binding",
-                "version": "2.0.0",
-                "path": "torch/__init__.py",
-                "line_start": 1324,
-                "line_end": 1324
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.13.1",
-                "to_version": "2.0.0",
-                "from_commit_sha": "49444c3e546bf240bed24a101e747422d1f8a0ee",
-                "to_commit_sha": "c263bd43e8e8502d4726643bc6fd046f0130ac0e"
-              }
-            ]
-          },
-          {
-            "api": "torch.symeig",
-            "type": "parameter_added",
-            "parameter": "out",
-            "old_value": null,
-            "new_value": "None",
-            "from_version": "1.13.1",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "binding_declaration",
-                "version": "1.13.1",
-                "path": "aten/src/ATen/native/native_functions.yaml",
-                "line_start": 8164,
-                "line_end": 8164
-              },
-              {
-                "type": "binding_generator",
-                "version": "1.13.1",
-                "path": "tools/autograd/gen_python_functions.py",
-                "line_start": 273,
-                "line_end": 282
-              },
-              {
-                "type": "python_export",
-                "version": "1.13.1",
-                "path": "torch/__init__.py",
-                "line_start": 817,
-                "line_end": 824
-              },
-              {
-                "type": "source",
-                "version": "2.0.0",
-                "path": "torch/_linalg_utils.py",
-                "line_start": 116,
-                "line_end": 121
-              },
-              {
-                "type": "public_binding",
-                "version": "2.0.0",
-                "path": "torch/__init__.py",
-                "line_start": 1324,
-                "line_end": 1324
-              },
-              {
-                "type": "git_diff",
-                "from_version": "1.13.1",
-                "to_version": "2.0.0",
-                "from_commit_sha": "49444c3e546bf240bed24a101e747422d1f8a0ee",
-                "to_commit_sha": "c263bd43e8e8502d4726643bc6fd046f0130ac0e"
               }
             ]
           }
@@ -5017,7 +4249,7 @@
             "call_syntax": null,
             "signatures": [
               "torch.triangular_solve(self: Tensor, A: Tensor, upper: bool=True, transpose: bool=False, unitriangular: bool=False)",
-              "torch.triangular_solve(input, A, upper=True, transpose=False, unitriangular=False)"
+              "torch.triangular_solve(input, A, upper=True, transpose=False, unitriangular=False, *, out=None)"
             ]
           },
           {

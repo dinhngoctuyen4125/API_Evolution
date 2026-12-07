@@ -247,6 +247,7 @@ python build_migration_evolution.py --library numpy --provider $provider --resum
   - Cùng giá trị, khác cách viết: `1`/`1.0`, `0`/`False`, alias trong `DEFAULT_ALIASES` (`Image.BILINEAR`/`PILImageResampling.BILINEAR`, `'coco_detection'`/`AnnotionFormat.COCO_DETECTION`/`AnnotationFormat.COCO_DETECTION`, `CollectiveCommunication.AUTO`/`CommunicationImplementation.AUTO`, `np.mean`/`'mean'`).
   - Default mới là sentinel (`SENTINEL_DEFAULTS`: `np._NoValue`, `_NoValue`, `lib.no_default`, `'deprecated'`, `deprecated`): không truyền thì hành vi như cũ, truyền thì chỉ thêm cảnh báo deprecate. Ví dụ numpy `keepdims` 1.11.2, pandas `downcast` 2.1.0, scipy `even`/`cond`/`rcond`/`legacy` 1.12.0, sklearn `verbose` 1.1.0, seaborn `ci` 0.12.0.
 - Bỏ chữ ký stub `@overload` (default `...`) khỏi `api_states`. Nếu chỉ có stub thì lấy chữ ký milestone trước cùng tên tham số và bỏ event chữ ký của API đó ở mốc ấy (pandas `Styler.to_html` 1.5.0, 2.0.0: chữ ký thật không đổi từ 1.4.0 đến 3.0.0).
+- Bỏ event tham số (`parameter_added/removed/rename`, `default_changed`) không khớp chữ ký của chính API ở mốc trước/sau: tham số thuộc method của class (`preprocess`, `post_process_*`, `fit`, `__call__`), không thuộc lời gọi constructor mà mẫu dùng. Ví dụ `ViTImageProcessor` 4.32.0 "thêm `input_data_format`" (của `preprocess()`), `GMM` 0.16.0 "thêm `y`" (của `fit()`). Constructor dạng `**kwargs: Unpack[X]` so theo các khóa của TypedDict `X`.
 - Wrapper chuyển tiếp nguyên vẹn làm chữ ký đổi giữa dạng che (`*args, **kwargs`) và dạng thật: bỏ event, `api_states` vẫn ghi đúng chữ ký trong source (ví dụ `numpy.product` từ 1.15.0 ghi `(*args, **kwargs)`).
 - Wrapper có đổi cách dùng thì giữ event, liệt kê trong `USAGE_CHANGING_FLIPS`: `DataFrame.transpose` 0.18.1 và 1.0.0, `Styler.render` 1.3.0, `torch.chain_matmul` 1.9.0.
 - `__init__` đổi sang `**kwargs: Unpack[X]`: nếu mọi tham số cũ là khóa của TypedDict `X` (đọc từ source Git) thì gộp thành một event `positional_to_keyword_only`. Hiện chỉ áp dụng cho 19 lớp ImageProcessor của Transformers ở 5.4.0.
@@ -283,12 +284,15 @@ python clean_migration_evolution.py --output-dir out      # ghi vào out/{librar
 - Transformers 5.0.0, 10 cặp `freeze_feature_extractor` (125, 133, 134, 135, 137, 138, 139, 140, 143, 144): API cũ `removed`. Với 137, 138 (`TFHubertForCTC`, `TFWav2Vec2ForCTC`) API mới cũng `removed` vì 5.0.0 xóa toàn bộ `modeling_tf_*.py`.
 - SciPy 1.2.0, cặp 46: `scipy.special.errprint` `removed` (commit 9365cef9f, PR #8927).
 - SciPy 0.11.0, cặp 51: `scipy.stats.itemfreq` từ `unknown` thành `active` (`def itemfreq(a)` có trong `scipy/stats/stats.py` 0.11.0); bỏ mốc 0.14.0 vì event duy nhất ở đó là `active` này.
+- PyTorch, 7 cặp có API cũ chỉ còn stub `raise RuntimeError("... is now removed")` trong `torch/_linalg_utils.py` (bước 5 vẫn coi là có mặt vì tên còn được export): đổi API cũ sang `removed` và thay các event tham số giả (`self` → `input`, `out`, `e`, `v`) bằng một event `removed`. Mốc: 30 `torch.solve` 1.12.0; 17 `torch.eig`, 18 `torch.lstsq`, 21 `torch.matrix_rank` 1.13.0 (cặp 21 thêm mốc mới); 32 `torch.symeig` 2.0.0; 16 `torch.cholesky`, 29 `torch.qr` 2.14.0.
+- SciPy 1.14.0, cặp 38: thêm mốc, `scipy.interpolate.interp2d` `removed` (class chỉ còn `__init__` `raise NotImplementedError`, docstring `versionremoved:: 1.14.0`).
+- PyTorch, chữ ký thiếu `out=` (bước 5 chép chữ ký từ `native_functions.yaml` nhưng không gộp biến thể out như bộ sinh binding Python `tools/autograd/gen_python_functions.py`): thêm chữ ký Python thật vào `signatures` của `torch.solve` (1.8.0, 1.9.0), `torch.linalg.solve` (1.8.0, 1.9.0, 1.12.0, 1.13.0), `torch.linalg.lstsq` (1.9.0, 1.13.0), `torch.triangular_solve` (1.8.0). 5 mẫu O dùng `out=` được thêm version tương ứng.
 - Chạy lại bước 6 cho các cặp này sẽ mất mốc thêm tay; phải thêm lại.
 
 **Kết quả hiện tại:**
 
-- 145 cặp, 629 milestone (trước: 1.559), 1.142 event (trước: 5.489).
-- Theo loại: `active` 292, `parameter_added` 278, `deprecated` 143, `parameter_kind_changed` 115, `removed` 103, `parameter_removed` 96, `default_changed` 61, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 10, `call_syntax_changed` 3.
+- 145 cặp, 573 milestone (trước: 1.559), 1.029 event (trước: 5.489).
+- Theo loại: `active` 292, `parameter_added` 201, `deprecated` 143, `parameter_kind_changed` 115, `removed` 111, `parameter_removed` 60, `default_changed` 56, `parameter_order_changed` 22, `positional_to_keyword_only` 19, `parameter_rename` 7, `call_syntax_changed` 3.
 
 **`versions` của O/U:**
 

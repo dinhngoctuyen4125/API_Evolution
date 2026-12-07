@@ -5449,77 +5449,8 @@
         ]
       },
       {
-        "version": "2.3.0",
-        "compared_to_version": "2.1.0",
-        "api_states": [
-          {
-            "name": "tensorflow.distribute.experimental.MultiWorkerMirroredStrategy",
-            "status": "active",
-            "call_syntax": null,
-            "signatures": [
-              "tensorflow.distribute.experimental.MultiWorkerMirroredStrategy(communication=cross_device_ops_lib.CollectiveCommunication.AUTO, cluster_resolver=None)"
-            ]
-          },
-          {
-            "name": "tensorflow.distribute.MultiWorkerMirroredStrategy",
-            "status": "absent",
-            "call_syntax": null,
-            "signatures": []
-          }
-        ],
-        "changes": [
-          {
-            "api": "tensorflow.distribute.experimental.MultiWorkerMirroredStrategy",
-            "type": "parameter_added",
-            "parameter": "communication",
-            "old_value": null,
-            "new_value": "cross_device_ops_lib.CollectiveCommunication.AUTO",
-            "from_version": "2.2.3",
-            "source": null,
-            "replace_to": null,
-            "source_evidence": [
-              {
-                "type": "source",
-                "version": "2.2.3",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 48,
-                "line_end": 135
-              },
-              {
-                "type": "tf_export_decorator",
-                "version": "2.2.3",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 47,
-                "line_end": 47
-              },
-              {
-                "type": "source",
-                "version": "2.3.0",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 49,
-                "line_end": 151
-              },
-              {
-                "type": "tf_export_decorator",
-                "version": "2.3.0",
-                "path": "tensorflow/python/distribute/collective_all_reduce_strategy.py",
-                "line_start": 48,
-                "line_end": 48
-              },
-              {
-                "type": "git_diff",
-                "from_version": "2.2.3",
-                "to_version": "2.3.0",
-                "from_commit_sha": "cfe0c80169ae984bcdc99ff6de7444164aaa8e07",
-                "to_commit_sha": "b36436b087bd8e8701ef51718179037cccdfc26e"
-              }
-            ]
-          }
-        ]
-      },
-      {
         "version": "2.4.0",
-        "compared_to_version": "2.3.0",
+        "compared_to_version": "2.1.0",
         "api_states": [
           {
             "name": "tensorflow.distribute.experimental.MultiWorkerMirroredStrategy",

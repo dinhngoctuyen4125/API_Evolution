@@ -106,6 +106,62 @@ def same_default(old, new):
         return False
 
 
+def parameter_defaults(state, library, version, hint_path):
+    """{tên tham số: {default}} của mọi chữ ký của state (kể cả self, *args, **kwargs; default None nếu
+    bắt buộc). Chữ ký `**kwargs: Unpack[X]` thêm các khóa của TypedDict X (đọc source Git). None nếu
+    không xác định (API không gọi được, không có chữ ký, chỉ có *args/**kwargs, parse lỗi)."""
+    if not state or state["status"] not in PRESENT or not state.get("signatures"):
+        return None
+    typed = typed_kwargs_name(state)
+    if is_opaque(state) and not typed:
+        return None
+    out = collections.defaultdict(set)
+    for sig in state["signatures"]:
+        try:
+            args = ast.parse("def f" + sig[sig.index("("):] + ":\n pass").body[0].args
+        except Exception:
+            return None
+        positional = args.posonlyargs + args.args
+        defaults = [None] * (len(positional) - len(args.defaults)) + [ast.unparse(d) for d in args.defaults]
+        for arg, default in zip(positional, defaults):
+            out[arg.arg].add(default)
+        for arg, default in zip(args.kwonlyargs, args.kw_defaults):
+            out[arg.arg].add(ast.unparse(default) if default else None)
+        for arg in (args.vararg, args.kwarg):
+            if arg:
+                out[arg.arg].add(None)
+    if typed:
+        sha = version_shas(library).get(version)
+        fields = typed_dict_fields(library, sha, typed, hint_path) if sha else None
+        if fields is None:
+            return None
+        for field in fields:
+            out[field].add("<TypedDict>")
+    return out
+
+
+def parameter_event_matches(library, change, previous, milestone):
+    """False nếu event tham số không khớp chữ ký của chính API ở milestone trước/sau, tức tham số
+    thuộc method khác của class (`preprocess`, `post_process_*`, `fit`, `__call__`); True nếu khớp
+    hoặc không kiểm được."""
+    hint = next((e["path"] for e in change["source_evidence"] if e.get("path")), None)
+    api = change["api"]
+    old = parameter_defaults(state_of(previous, api), library, previous["version"], hint)
+    new = parameter_defaults(state_of(milestone, api), library, milestone["version"], hint)
+    if old is None or new is None:
+        return True
+    p, kind = change["parameter"], change["type"]
+    if kind == "parameter_added":
+        return p in new and p not in old
+    if kind == "parameter_removed":
+        return p in old and p not in new
+    if kind == "default_changed":
+        return p in old and p in new and old[p] != new[p]
+    if kind == "parameter_rename":
+        return change["old_value"] in old and change["new_value"] in new
+    return True
+
+
 def drop_overload_stubs(milestones):
     """Bỏ chữ ký stub `@overload` khỏi api_states. Nếu chỉ còn stub (không có hàm thật) thì lấy chữ ký
     của milestone trước khi cùng tên tham số. Trả về {(version, api)} đã thay chữ ký: mọi event chữ ký
@@ -301,6 +357,10 @@ def clean_mapping(mapping, stats):
                     elif (api, milestone["version"]) not in USAGE_CHANGING_FLIPS:
                         stats["dropped_collapse"] += 1
                         continue
+            # Sau khi gộp positional_to_keyword_only (các event đó so với chữ ký che nên không kiểm ở đây).
+            if previous is not None and not parameter_event_matches(mapping["library"], change, previous, milestone):
+                stats["dropped_method_parameter"] += 1
+                continue
             change = dict(change)
             if kind == "introduced":
                 change["type"] = "active"
